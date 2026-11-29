@@ -465,6 +465,55 @@
       }
       .referral strong { color: var(--ink); }
 
+      /* ---------- Instructions manual ---------- */
+      .manual { display: grid; grid-template-columns: 240px 1fr; gap: 36px; align-items: start; }
+      .manual-toc {
+        position: sticky; top: 96px;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .manual-toc span {
+        display: block; font-weight: 800; font-size: 0.95rem; margin-bottom: 10px;
+      }
+      .manual-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+      .manual-toc a {
+        display: block; color: var(--muted); text-decoration: none;
+        font-size: 0.92rem; font-weight: 600; padding: 6px 8px; border-radius: 8px;
+      }
+      .manual-toc a:hover { color: var(--ink); background: var(--panel-2); }
+      .manual-body { min-width: 0; display: grid; gap: 18px; }
+      .manual-part {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px 28px;
+        scroll-margin-top: 96px;
+      }
+      .manual-part h3 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+      .manual-part h3 .pnum {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 500;
+        color: var(--pink); letter-spacing: 0.1em; margin-right: 10px;
+      }
+      .manual-part p { margin: 0 0 12px; color: var(--muted); font-size: 0.97rem; }
+      .manual-part p:last-child, .manual-part ol:last-child, .manual-part ul:last-child { margin-bottom: 0; }
+      .manual-part ol, .manual-part ul { margin: 0 0 12px; padding-left: 22px; color: var(--muted); font-size: 0.97rem; }
+      .manual-part li { margin-bottom: 7px; }
+      .manual-part li:last-child { margin-bottom: 0; }
+      .manual-part strong { color: var(--ink); }
+      .manual-part .tip {
+        background: var(--panel-2); border: 1px solid var(--line);
+        border-radius: 10px; padding: 12px 16px; margin-top: 14px;
+        color: var(--muted); font-size: 0.94rem;
+      }
+      .manual-part .tip strong { color: var(--pink-soft); }
+      .manual-part.quick { border-color: var(--pink-deep); }
+      .manual-part.quick h3 { color: var(--ink); }
+      .quick-steps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+      @media (max-width: 860px) { .quick-steps { grid-template-columns: 1fr; } }
+      @media (max-width: 860px) {
+        .manual { grid-template-columns: 1fr; gap: 20px; }
+        .manual-toc { position: static; }
+        .manual-part { padding: 22px 20px; }
+      }
+
       /* ---------- FAQ ---------- */
       .faq-list { max-width: 760px; display: grid; gap: 12px; }
       .faq-item {
@@ -553,6 +602,7 @@
         <nav class="main">
           <a href="#how">How it works</a>
           <a href="#display">The display</a>
+          <a href="#instructions">Instructions</a>
           <a href="#pricing">Pricing</a>
           <a class="btn small" href="#waitlist">Join the waitlist</a>
         </nav>
@@ -824,6 +874,217 @@
                 <h3>Song requests</h3>
                 <p>Requests come in through the same guest page as shout-outs, so the crowd has one simple way to reach you.</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instructions manual -->
+      <section id="instructions">
+        <div class="wrap">
+          <h2>INSTRUCTIONS</h2>
+          <p class="section-lede">New to ShoutTide? Start with the quick setup to get live in minutes — then dip into the full manual below for everything in depth: running the big screen, moderating the night, and more.</p>
+          <div class="manual">
+            <nav class="manual-toc" aria-label="Manual contents">
+              <span>Contents</span>
+              <ol>
+                <li><a href="#ins-quick">Quick setup</a></li>
+                <li><a href="#ins-need">What you need</a></li>
+                <li><a href="#ins-event">Create your event</a></li>
+                <li><a href="#ins-projector">Put the Display on the projector</a></li>
+                <li><a href="#ins-windows">The three Display windows</a></li>
+                <li><a href="#ins-slideshow">The slideshow</a></li>
+                <li><a href="#ins-video">The video window</a></li>
+                <li><a href="#ins-host">Running the night from Host</a></li>
+                <li><a href="#ins-songs">Song requests</a></li>
+                <li><a href="#ins-polls">Polls &amp; voting</a></li>
+                <li><a href="#ins-overlay">The DJ overlay</a></li>
+                <li><a href="#ins-guests">What guests see</a></li>
+                <li><a href="#ins-exports">Emails &amp; photo downloads</a></li>
+                <li><a href="#ins-customize">Customize, venues &amp; plans</a></li>
+                <li><a href="#ins-trouble">Troubleshooting</a></li>
+              </ol>
+            </nav>
+            <div class="manual-body">
+
+              <article class="manual-part quick" id="ins-quick">
+                <h3><span class="pnum">QS</span>Quick setup — live in minutes</h3>
+                <p>The short version: eight steps from sign-in to a working wall. Each step links to the chapter with the full detail.</p>
+                <ol class="quick-steps">
+                  <li><strong>Create the event.</strong> In <strong>Customize</strong>, add the event name, a unique join name (like NOVA26), your logo, and your colors — then flip the event <strong>LIVE</strong>. <a href="#ins-event">Chapter 2</a></li>
+                  <li><strong>Set your host passcode.</strong> The first time you open <strong>Host</strong>, set the passcode that protects the Host screens. The Display and guest page are never gated. <a href="#ins-event">Chapter 2</a></li>
+                  <li><strong>Send the Display to the projector.</strong> In Host's <strong>Display windows</strong> section, click <strong>Send to projector</strong> — then click once on the Display window for true fullscreen. <a href="#ins-projector">Chapter 3</a></li>
+                  <li><strong>Choose your windows.</strong> Turn the shout-out wall, slideshow, and video on or off, and pick which one gets the large slot. <a href="#ins-windows">Chapter 4</a></li>
+                  <li><strong>Load the slideshow.</strong> In Host, click <strong>Upload a folder</strong> — every image in it is added at once, in folder order. <a href="#ins-slideshow">Chapter 5</a></li>
+                  <li><strong>Pick the video source.</strong> Camera, or a screen capture of your DJ software — Spout or NDI gives the tightest picture from Virtual DJ or Serato. <a href="#ins-video">Chapter 6</a></li>
+                  <li><strong>Test the loop from your phone.</strong> Scan the QR in the Display header, send a shout-out and a photo, approve them in Host, and watch them reach the wall. <a href="#ins-guests">Chapter 11</a></li>
+                  <li><strong>Run the night.</strong> Moderate from Host, or pop out the <strong>DJ overlay</strong> strip and run the queue from over your DJ software. <a href="#ins-overlay">Chapter 10</a></li>
+                </ol>
+                <p>That's it — you're live. Clear your test posts with <strong>Clear all posts</strong> at the top of the Host queue before the crowd arrives.</p>
+              </article>
+
+              <article class="manual-part" id="ins-need">
+                <h3><span class="pnum">01</span>What you need</h3>
+                <ul>
+                  <li>A laptop running Chrome or Edge, connected to the internet.</li>
+                  <li>A projector or second screen, set up as an <strong>extended display</strong> (not mirrored).</li>
+                  <li>Your DJ software, camera, or media player on the same machine if you want the video window.</li>
+                </ul>
+                <p>That's the whole rig. ShoutTide runs over the internet — there's no SIM card and no texting. The video window runs locally on the machine driving the screen and is never uploaded, so it uses none of the venue's Wi-Fi bandwidth; only shout-outs, votes, slide changes, and the occasional guest photo travel over the internet.</p>
+              </article>
+
+              <article class="manual-part" id="ins-event">
+                <h3><span class="pnum">02</span>Create your event</h3>
+                <ol>
+                  <li>Open ShoutTide and go to the <strong>Customize</strong> tab.</li>
+                  <li>Under <strong>Event details</strong>, enter the event name and tagline — these appear in the Display header.</li>
+                  <li>Create a <strong>unique name for this event</strong> (for example, NOVA26). This identifies the event and is how guests join it — it's baked into the QR code and the guest link, and guests will see it, so choose appropriately. It can't be blank, and two events can't share one.</li>
+                  <li>Under <strong>Logo for this event</strong>, upload your logo and set its size and position. The header preview shows exactly how it will look on the big screen.</li>
+                  <li>Pick your <strong>colors</strong> — the Display, guest page, and buttons all follow them.</li>
+                  <li>When you're ready, flip the event <strong>LIVE</strong>. The form won't save with a blank unique name, and the event can't go live without one.</li>
+                </ol>
+                <p>The Host screens are protected by a host passcode you set the first time you open Host — it's the only lock on Host, so keep it to yourself. The Display and the guest page are never gated.</p>
+              </article>
+
+              <article class="manual-part" id="ins-projector">
+                <h3><span class="pnum">03</span>Put the Display on the projector</h3>
+                <ol>
+                  <li>In Host, in the <strong>Display windows</strong> section, click <strong>Send to projector</strong>.</li>
+                  <li>ShoutTide opens the Display in its own window, straight onto your second screen, fullscreen (Chrome/Edge ask for one permission the first time). In other browsers, drag the new window onto the projector screen and fullscreen it yourself.</li>
+                  <li>Clicking <strong>Send to projector</strong> again just focuses the same window — it never opens a duplicate.</li>
+                  <li>If the Display opens windowed instead of fullscreen, click anywhere on the Display window once — it retries true fullscreen on that first click. A small hint chip on the Display reminds you; no F11 needed.</li>
+                </ol>
+                <p>The Display is clean projector output — no controls, toggles, or tabs on it, ever. Everything is controlled from Host and Customize, and the Display follows live. Keep Host on your laptop screen for moderating. If you open the DJ overlay pop-out while the Display is fullscreen, ShoutTide restores the fullscreen afterwards.</p>
+                <div class="tip"><strong>Don't</strong> run Host and Display as two tabs in the same browser window — switching tabs unmounts the Display and kills the screen-share capture. Always use Send to projector so the Display gets its own window.</div>
+              </article>
+
+              <article class="manual-part" id="ins-windows">
+                <h3><span class="pnum">04</span>The three Display windows</h3>
+                <p>The Display is one 16:9 output: a header that always stays visible (your logo, event name, the scan-to-join QR code, and the Powered by badge) with up to three windows underneath — the <strong>shout-out wall</strong>, the <strong>slideshow</strong>, and the <strong>video</strong> window.</p>
+                <ol>
+                  <li>In Host's <strong>Display windows</strong> section, turn each window on or off individually — show all three, or any combination.</li>
+                  <li>Use the <strong>Large window</strong> choice to pick which window gets the big slot. Only one window can be large at a time, and no window ever appears twice.</li>
+                  <li>The right-hand slots are fixed: slideshow on top, shout-out wall on the bottom. Turning one off leaves its slot empty — the other keeps its own place and size.</li>
+                  <li>If only one window is on, it fills the whole area under the header — that's your fullscreen option for a single window. The header still stays up.</li>
+                  <li>Turn all three off and the Display shows an <strong>"All windows are hidden"</strong> message under the header — never a blank stage.</li>
+                </ol>
+                <p>Every window's content is kept in 16:9 shape inside its frame, letterboxed rather than cropped or stretched.</p>
+              </article>
+
+              <article class="manual-part" id="ins-slideshow">
+                <h3><span class="pnum">05</span>The slideshow</h3>
+                <ol>
+                  <li>In Host, find the slideshow preview and click <strong>Upload a folder</strong>.</li>
+                  <li>Pick a folder of images — every image in it is added at once, in folder order (2.jpg plays before 10.jpg), appended after any slides already there. Non-image files are skipped, and you'll see a count of anything skipped.</li>
+                  <li>Slides rotate every <strong>10 seconds</strong> on the Display.</li>
+                </ol>
+                <p>Use 16:9 images for a full-frame look — slides are shown in full, never cropped, so other shapes letterbox. Nothing is drawn over your slides: no titles, captions, labels, or counters appear on the Display or in the Host preview.</p>
+              </article>
+
+              <article class="manual-part" id="ins-video">
+                <h3><span class="pnum">06</span>The video window</h3>
+                <p>The video window takes its feed from the machine driving the screen — pick the source in the video window's controls in Host:</p>
+                <ul>
+                  <li><strong>Camera</strong> — any webcam or capture device the machine can see.</li>
+                  <li><strong>Media player / screen capture</strong> — share a window or screen, such as your DJ software's video output.</li>
+                </ul>
+                <p><strong>For the tightest picture from Virtual DJ or Serato:</strong> browser screen sharing adds a noticeable delay, so send the video as Spout or NDI instead — both hand the picture straight to the video window with almost no lag. Virtual DJ supports both through extensions (Spout via the community VDJSpout plugins, NDI from Config → Extensions → Effects → Video). On Windows, Serato doesn't send Spout or NDI natively — point the free NDI Screen Capture at the Serato video window and let NDI Webcam Input present it as a webcam, or capture the window in OBS and use OBS Virtual Camera. Either way the feed arrives as an ordinary camera, so you just pick it in the video window.</p>
+                <div class="tip"><strong>Remember:</strong> the video never leaves the machine — nothing is uploaded, so a busy venue network can't stall your picture.</div>
+              </article>
+
+              <article class="manual-part" id="ins-host">
+                <h3><span class="pnum">07</span>Running the night from Host</h3>
+                <p>Every shout-out lands in the Host moderation queue. How it gets to the wall depends on what it is:</p>
+                <ul>
+                  <li><strong>Plain text</strong> goes straight to the wall, unless it trips the built-in profanity check — flagged posts wait in your queue.</li>
+                  <li><strong>Photos always wait</strong> for your approval before they appear.</li>
+                  <li>The wall cycles <strong>one shout-out at a time, every 10 seconds</strong> — new arrivals queue up without interrupting the one on screen.</li>
+                </ul>
+                <p>From the queue and the <strong>On the wall now</strong> list you can:</p>
+                <ul>
+                  <li><strong>Approve or reject</strong> waiting posts.</li>
+                  <li><strong>Delete</strong> any post outright — the red Delete chip removes the post, its photo, and its replies in one tap.</li>
+                  <li><strong>Pin</strong> a post so it leads the wall's rotation (pin several and they all go first; unpin to return it to normal order).</li>
+                  <li><strong>Reply to guest</strong> — type a reply beside any shout-out and it shows on that guest's phone only, never on the big screen.</li>
+                  <li><strong>Clear all posts</strong> — one button at the top of the queue wipes every message and attached photo for the event, with an "Are you sure?" confirmation showing the live count, so the next event starts fresh.</li>
+                </ul>
+                <p>Two switches sit at the top of the queue (All Access): <strong>AI scan</strong> checks every shout-out's text and photos and sends the clean ones straight to the wall, holding anything questionable for you; <strong>Auto-approve everything</strong> lets all posts through unchecked, photos included.</p>
+              </article>
+
+              <article class="manual-part" id="ins-songs">
+                <h3><span class="pnum">08</span>Song requests</h3>
+                <p>Song requests are kept completely separate from shout-outs. Guests send them from their own box on the guest page — no name required; a nameless request shows as "Guest". You'll find them in Host's dedicated <strong>Song requests</strong> section, each listed in full — who asked, the song, when it arrived — with a Delete button and a reply box. Requests never appear on the shout-out wall.</p>
+              </article>
+
+              <article class="manual-part" id="ins-polls">
+                <h3><span class="pnum">09</span>Polls &amp; voting</h3>
+                <ol>
+                  <li>In Host's <strong>Live poll</strong> panel, write your question and up to four answers in the New Poll Question form, then launch it.</li>
+                  <li>Use the <strong>Show poll results in</strong> picker to choose which window the poll takes over — Shout Outs (the default), Slideshow, or Video.</li>
+                  <li>While voting is open, the question and live results replace that window in its own slot. Guests vote from the voting box on the guest page.</li>
+                  <li>Close the poll and the window goes straight back to its normal content.</li>
+                </ol>
+                <p>If the window you picked is switched off, the poll falls back to Shout Outs; if that's off too, the poll simply doesn't show on the Display. Shout-outs aren't lost while a poll covers the wall — they keep arriving, can still be moderated, and the wall picks up from the latest posts when the poll closes.</p>
+              </article>
+
+              <article class="manual-part" id="ins-overlay">
+                <h3><span class="pnum">10</span>The DJ overlay</h3>
+                <p>The overlay lets you run the night without leaving your DJ software. In Host's Display windows section you'll find the launch buttons on one row: <strong>Pop out the overlay strip</strong>, <strong>Pop out software overlay</strong>, and <strong>Send to projector</strong>.</p>
+                <ol>
+                  <li>Click <strong>Pop out the overlay strip</strong> — a tiny strip (about 240px wide) floats over your DJ software, icons only: a waiting-count badge for shout-outs, a music note that lights red with a blinking NEW marker when a song request arrives, and a LIVE dot. There's no beep — notifications are visual only, and the strip flashes when something new lands.</li>
+                  <li>Click the strip to open the <strong>work window</strong> (~480×640) with the full queue. It has two tabs only — <strong>Shout-outs</strong> and <strong>Song requests</strong>. Requests only ever appear on their own tab; the Song requests tab shows a red "N new" badge counting requests since you last pressed it, and pressing the tab clears it.</li>
+                  <li>Approve, reject, delete, and reply from the work window exactly as in Host.</li>
+                  <li>To shrink back, use the solid shrink bar pinned to the top of the work window (there's a second shrink button at the bottom of the queue) — it returns to the strip instead of closing.</li>
+                </ol>
+                <p>The overlay stays up for the whole session. Park the strip over your DJ software, not over the Windows taskbar — parked there it would cover Start and search and take their clicks.</p>
+              </article>
+
+              <article class="manual-part" id="ins-guests">
+                <h3><span class="pnum">11</span>What guests see</h3>
+                <p>Guests scan the QR code in the Display header and land on the guest page — no app, no account, no history of anyone else's posts. From the top, the page is:</p>
+                <ol>
+                  <li>Your <strong>follow link</strong> (if you've set one in Customize), styled as a button in your accent color.</li>
+                  <li><strong>Email capture</strong> — your invitation line, an email box, the "Yes — Join mailing list" opt-in, and a Join mailing list button. Joining is optional and separate from sending a shout-out.</li>
+                  <li><strong>Cast your shout-out</strong> — name (required), message, and an optional photo, then "Put it on the wall". A shout-out can be text only, photo only, or both.</li>
+                  <li><strong>Request a song</strong> — just the song; a name is optional.</li>
+                  <li><strong>Your shout-outs tonight</strong> — their own posts, plus any reply you've sent them.</li>
+                  <li><strong>The voting box</strong> whenever a poll is open.</li>
+                </ol>
+                <p>An email is only stored if the guest ticks the opt-in, and it only ever appears beside that guest's shout-out in Host — never on the Display or the guest page.</p>
+              </article>
+
+              <article class="manual-part" id="ins-exports">
+                <h3><span class="pnum">12</span>Emails &amp; photo downloads</h3>
+                <ul>
+                  <li><strong>Export emails</strong> (Host) downloads a spreadsheet-ready file (name, email, event, date) of guests who opted in only — including guests who joined the list without sending a shout-out.</li>
+                  <li><strong>Download photos</strong> (Host) downloads every photo guests sent in as a single guest-photos.zip, each file named with the sender and the time it arrived. Waiting and approved photos are included; rejected ones are left out. The button stays greyed out until the first photo arrives.</li>
+                </ul>
+              </article>
+
+              <article class="manual-part" id="ins-customize">
+                <h3><span class="pnum">13</span>Customize, venues &amp; plans</h3>
+                <p>The Customize tab holds everything per event: event details, the logo, your colors, and these extras:</p>
+                <ul>
+                  <li><strong>Link to anywhere</strong> (All Access) — point the guest page's follow button at your social pages, a Linktree, or anywhere else. Leave the field blank to remove it. On the Free plan the button points to ShoutTide's Facebook page.</li>
+                  <li><strong>Email invitation text</strong> — edit the line shown above the guest page's email box (up to 120 characters); clear it to restore the default. The privacy note under the box is fixed.</li>
+                  <li><strong>Saved venues</strong> (All Access) — save an event's colors, logo, logo size and position, event name, unique join name, and link as a venue preset, then recall it all for the next night at that venue. Everything stays editable after applying. Window layout isn't part of a venue.</li>
+                  <li><strong>Plans</strong> — your current plan, what each tier includes, and where to upgrade. Your plan sets your monthly event count, guests per event, and photo shout-outs per event; the All Access features above unlock on that tier.</li>
+                  <li><strong>Refer ShoutTide</strong> — your personal referral code with a copy button: a new DJ gets 50% off their first month, and you get a free month when they subscribe.</li>
+                </ul>
+              </article>
+
+              <article class="manual-part" id="ins-trouble">
+                <h3><span class="pnum">14</span>Troubleshooting</h3>
+                <ul>
+                  <li><strong>The Display isn't fullscreen.</strong> Click once anywhere on the Display window — it retries true fullscreen on that click. True zero-click fullscreen isn't possible in a browser.</li>
+                  <li><strong>The Display went windowed after opening the overlay.</strong> ShoutTide restores fullscreen automatically when it can; if it's still windowed, one click on the Display brings it back.</li>
+                  <li><strong>The video window froze after switching views.</strong> Keep the Display in its own window (Send to projector) rather than a tab — the capture is held across view switches, but tab-switching in one window unmounts the Display.</li>
+                  <li><strong>A guest's photo won't upload.</strong> ShoutTide reads the photo the moment it's picked and tries several ways to take it, including converting cloud and HEIC photos. If a pick still fails, the message on their phone explains the likely cause — the reliable fallback is to send a screenshot of the photo instead.</li>
+                  <li><strong>A pop-out window won't open.</strong> Your browser is likely blocking pop-ups for ShoutTide — allow pop-ups for the site, then click the button again.</li>
+                  <li><strong>Something's stuck on screen.</strong> Every post in Host and the overlay has a Delete chip, and Clear all posts at the top of the Host queue wipes the whole feed for a fresh start.</li>
+                </ul>
+              </article>
+
             </div>
           </div>
         </div>
