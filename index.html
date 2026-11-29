@@ -336,6 +336,22 @@
       }
       .all-off.show { display: flex; }
 
+      /* ---------- Test mode overlay (giant, full-screen, see-through) ---------- */
+      .test-overlay {
+        position: absolute; inset: 0; z-index: 9;
+        display: none; align-items: center; justify-content: center;
+        overflow: hidden; pointer-events: none;
+      }
+      .test-overlay.show { display: flex; }
+      .test-overlay span {
+        font-weight: 900; text-transform: uppercase;
+        letter-spacing: -0.02em; line-height: 0.95; white-space: nowrap;
+        font-size: clamp(2.6rem, 11.5vw, 9.5rem);
+        color: rgba(255, 46, 136, 0.20);
+        -webkit-text-stroke: 2px rgba(255, 106, 169, 0.65);
+        transform: rotate(-9deg) scale(1.08);
+      }
+
       /* ---------- Live poll (replaces a window while voting is open) ---------- */
       .poll-pane {
         position: absolute; inset: 0; z-index: 6;
@@ -426,6 +442,8 @@
       .mock-note { color: var(--faint); font-size: 0.9rem; margin-top: 12px; }
       #pollStatus:empty { display: none; }
       #pollStatus { color: var(--pink-soft); font-weight: 600; }
+      #testStatus:empty { display: none; }
+      #testStatus { color: var(--pink-soft); font-weight: 600; }
 
       /* ---------- Features ---------- */
       .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
@@ -803,6 +821,7 @@
               </div>
               </div>
               <div class="all-off" id="allOff" role="status">All windows are hidden</div>
+              <div class="test-overlay" id="testOverlay" aria-hidden="true"><span>Test Mode</span></div>
             </div>
           </div>
 
@@ -825,6 +844,12 @@
                   <button class="chip ghost" type="button" data-big="slides" aria-pressed="false">Slideshow</button>
                 </div>
               </div>
+              <div class="ctl-row">
+                <span class="ctl-label">Test mode overlay</span>
+                <div class="chip-row">
+                  <button class="chip" type="button" id="testToggle" aria-pressed="false">Test mode: Off</button>
+                </div>
+              </div>
             </div>
             <div class="ctl-panel">
               <span class="ctl-title">Live poll</span>
@@ -845,6 +870,7 @@
             </div>
           </div>
           <p class="mock-note" id="pollStatus" role="status"></p>
+          <p class="mock-note" id="testStatus" role="status"></p>
           <p class="mock-note">Live mock-up running example content — the header with an example event logo, an overhead DJ feed, rotating venue slides, and shout-outs cycling on the wall. The real Display is a clean projector output with no controls on it, and the video runs locally on the machine driving the screen.</p>
         </div>
       </section>
@@ -955,7 +981,7 @@
                   <li><strong>Choose your windows.</strong> Turn the shout-out wall, slideshow, and video on or off, and pick which one gets the large slot. <a href="#ins-windows">Chapter 4</a></li>
                   <li><strong>Load the slideshow.</strong> In Host, click <strong>Upload a folder</strong> — every image in it is added at once, in folder order. <a href="#ins-slideshow">Chapter 5</a></li>
                   <li><strong>Pick the video source.</strong> Camera, or a screen capture of your DJ software — Spout or NDI gives the tightest picture from Virtual DJ or Serato. <a href="#ins-video">Chapter 6</a></li>
-                  <li><strong>Test the loop from your phone.</strong> Scan the QR in the Display header, send a shout-out and a photo, approve them in Host, and watch them reach the wall. <a href="#ins-guests">Chapter 11</a></li>
+                  <li><strong>Test the loop from your phone.</strong> Turn on <strong>Test mode</strong> in Host (next to LIVE / OFF AIR) so the test runs exactly like live — under a big full-screen TEST MODE overlay on the Display — without using an event-day. Scan the QR in the Display header, send a shout-out and a photo, approve them in Host, and watch them reach the wall. <a href="#ins-host">Chapter 7</a></li>
                   <li><strong>Run the night.</strong> Moderate from Host, or pop out the <strong>DJ overlay</strong> strip and run the queue from over your DJ software. <a href="#ins-overlay">Chapter 10</a></li>
                 </ol>
                 <p>That's it — you're live. Clear your test posts with <strong>Clear all posts</strong> at the top of the Host queue before the crowd arrives.</p>
@@ -1054,6 +1080,9 @@
                   <li><strong>Clear all posts</strong> — one button at the top of the queue wipes every message and attached photo for the event, with an "Are you sure?" confirmation showing the live count, so the next event starts fresh.</li>
                 </ul>
                 <p>Two switches sit at the top of the queue (All Access): <strong>AI scan</strong> checks every shout-out's text and photos and sends the clean ones straight to the wall, holding anything questionable for you; <strong>Auto-approve everything</strong> lets all posts through unchecked, photos included.</p>
+                <p><strong>Test mode — rehearse the whole night without going live.</strong> Beside the <strong>LIVE / OFF AIR</strong> button in Host sits a <strong>Test mode</strong> toggle. Turn it on while the event is OFF AIR and the event behaves exactly like it's live, so you can run a complete test of the real night: guests can join with the QR code or the guest link, send shout-outs and photos, send song requests, and vote in polls — nothing is blocked or watered down.</p>
+                <p>The one difference is on the Display: a <strong>big, full-screen TEST MODE overlay</strong> covers the whole screen — giant "TEST MODE" lettering spanning the full width of the Display. It's see-through, so you can still watch the wall, the slideshow, the video, and poll results working behind it while you test. That overlay is what makes Test mode useless for a real crowd — which is exactly the point — and <strong>Test mode never counts as a live event-day</strong>, so testing never uses one of your monthly events.</p>
+                <p>When you're done testing, flip <strong>LIVE</strong> on: that turns Test mode off automatically, the overlay disappears, and the same event runs for real — no second test event to set up, and nothing to re-enter.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1122,6 +1151,8 @@
                   <li><strong>Plans</strong> — your current plan, what each tier includes, and where to upgrade. Your plan sets your monthly event count, guests per event, and photo shout-outs per event; the All Access features above unlock on that tier.</li>
                   <li><strong>Refer ShoutTide</strong> — your personal referral code with a copy button: a new DJ gets 50% off their first month, and you get a free month when they subscribe.</li>
                 </ul>
+                <p><strong>What counts as an event?</strong> An event uses one of your monthly events when you go live with it on a calendar day. Setting up, customizing, and previewing never count — only flipping the LIVE switch does. Turning it off and back on the same day still counts as one; going live on another day, even for the same event, uses another.</p>
+                <p><strong>Testing doesn't count.</strong> The way to test without using an event is <strong>Test mode</strong> — the toggle in Host next to the LIVE / OFF AIR button (see Chapter 7). With Test mode on and the event OFF AIR, everything works exactly like live — guests join, shout-outs, photos, song requests, and polls all run — under a big full-screen TEST MODE overlay on the Display, and it never counts as a live event-day. Flip LIVE on when the real night starts: Test mode turns off, and that day counts as one event.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1492,6 +1523,23 @@
             pollToggle.setAttribute('aria-pressed', String(pollOn));
             pollToggle.textContent = pollOn ? 'Sample poll: On' : 'Sample poll: Off';
             updatePoll();
+          });
+        }
+        var testToggle = document.getElementById('testToggle');
+        var testOverlay = document.getElementById('testOverlay');
+        var testStatus = document.getElementById('testStatus');
+        var testOn = false;
+        if (testToggle && testOverlay) {
+          testToggle.addEventListener('click', function () {
+            testOn = !testOn;
+            testToggle.setAttribute('aria-pressed', String(testOn));
+            testToggle.textContent = testOn ? 'Test mode: On' : 'Test mode: Off';
+            testOverlay.classList.toggle('show', testOn);
+            if (testStatus) {
+              testStatus.textContent = testOn
+                ? 'Test mode is on — the giant TEST MODE lettering covers the whole Display, see-through, so everything behind it keeps working and stays visible. In Host, flipping LIVE on turns Test mode off.'
+                : '';
+            }
           });
         }
         document.querySelectorAll('[data-poll-target]').forEach(function (btn) {
