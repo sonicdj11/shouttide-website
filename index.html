@@ -514,6 +514,34 @@
         .manual-part { padding: 22px 20px; }
       }
 
+      /* ---------- Instructions reveal (one big FAQ-style toggle) ---------- */
+      .manual-reveal {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden;
+      }
+      .manual-reveal summary {
+        list-style: none; cursor: pointer;
+        padding: 26px 28px; min-height: 2.75rem;
+        font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em;
+        color: var(--ink);
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      }
+      .manual-reveal summary::-webkit-details-marker { display: none; }
+      .manual-reveal summary::after {
+        content: "+"; flex: 0 0 auto; color: var(--pink);
+        font-size: 2.1rem; font-weight: 800; line-height: 1;
+        transition: transform 0.15s ease;
+      }
+      .manual-reveal[open ] summary::after { transform: rotate(45deg); }
+      .manual-reveal summary:hover { color: var(--pink-soft); }
+      .manual-reveal summary:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; }
+      .manual-reveal .reveal-body { padding: 2px 28px 30px; }
+      .manual-reveal .section-lede { margin-bottom: 30px; }
+      @media (max-width: 640px) {
+        .manual-reveal summary { padding: 22px 20px; }
+        .manual-reveal .reveal-body { padding: 0 20px 24px; }
+      }
+
       /* ---------- FAQ ---------- */
       .faq-list { max-width: 760px; display: grid; gap: 12px; }
       .faq-item {
@@ -882,7 +910,9 @@
       <!-- Instructions manual -->
       <section id="instructions">
         <div class="wrap">
-          <h2>INSTRUCTIONS</h2>
+          <details class="manual-reveal" id="instructionsReveal">
+            <summary>INSTRUCTIONS</summary>
+            <div class="reveal-body">
           <p class="section-lede">New to ShoutTide? Start with the quick setup to get live in minutes — then dip into the full manual below for everything in depth: running the big screen, moderating the night, and more.</p>
           <div class="manual">
             <nav class="manual-toc" aria-label="Manual contents">
@@ -1087,6 +1117,8 @@
 
             </div>
           </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -1298,6 +1330,19 @@
           }
         });
       });
+
+      // ---- Instructions reveal: open it when a link lands on the section
+      // itself or on one of its chapters (header nav, contents, chapter links) ----
+      (function () {
+        var reveal = document.getElementById('instructionsReveal');
+        if (!reveal) return;
+        function openForHash() {
+          var h = window.location.hash;
+          if (h === '#instructions' || h.indexOf('#ins-') === 0) reveal.open = true;
+        }
+        window.addEventListener('hashchange', openForHash);
+        openForHash();
+      })();
 
       // ---- Hero background rotation ----
       (function () {
