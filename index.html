@@ -649,7 +649,6 @@
         .btn { transition: none; }
         .hero-bg img { transition: none; }
         .dh-arrow { animation: none; }
-        .poll-live-dot { animation: none; }
       }
     </style>
   </head>
@@ -746,7 +745,7 @@
       <section id="display" class="alt">
         <div class="wrap">
           <h2>One screen. Three windows.</h2>
-          <p class="section-lede">A single clean 16:9 projector output: your logo, event name, and scan-to-join QR in the header, and three windows underneath — the shout-out wall, a photo slideshow, and a live video window. Turn any window on or off, or make one big. The big window can also auto-rotate on its own (15, 30 or 60 seconds, off by default) — a poll never rotates. Launch a live poll and it takes the place of one window while voting is open — the results show right there, and the window goes back to normal when the poll closes. Try the controls under the mock-up.</p>
+          <p class="section-lede">A single clean 16:9 projector output: your logo, event name, and scan-to-join QR in the header, and three windows underneath — the shout-out wall, a photo slideshow, and a live video window. Turn any window on or off, or make one big. Launch a live poll and it takes the place of one window while voting is open — the results show right there, and the window goes back to normal when the poll closes. The big window can also auto-rotate on its own (15, 30 or 60 seconds, off by default) — a poll never rotates. Try the controls under the mock-up.</p>
 
           <div class="screen-frame">
             <div class="screen" id="mockScreen">
@@ -1017,13 +1016,13 @@
                 <h3><span class="pnum">02</span>Create your event</h3>
                 <ol>
                   <li>Open ShoutTide and go to the <strong>Customize</strong> tab.</li>
-                  <li>Under <strong>Event details</strong>, enter the event name (<strong>EVENT NAME FOR HEADER</strong>) and tagline (<strong>TAGLINE FOR HEADER</strong>) — these appear in the Display header.</li>
-                  <li>Create a <strong>unique name for this event</strong> (for example, NOVA26). It is a separate URL-safe identifier — it can't be taken from the header name. This identifies the event and is how guests join it — it's baked into the QR code and the guest link, and guests will see it, so choose appropriately. It can't be blank, and two events can't share one.</li>
-                  <li>Under <strong>Logo for this event</strong>, upload your logo and set its size and position. Big-screen sizes are Small (72px), Medium (110px) and Large (150px); the phone logo size is set separately (28–88px). The position picker (Left / Centered / Above header) controls the Display header only — the guest page logo is always centered. An uploaded logo always shows; to have no logo, remove it with <strong>Remove logo</strong>. The header preview shows exactly how it will look on the big screen.</li>
+                  <li>Under <strong>Event details</strong>, enter the <strong>EVENT NAME FOR HEADER</strong> and <strong>TAGLINE FOR HEADER</strong> — these appear in the Display header.</li>
+                  <li>Create a <strong>unique name for this event</strong> (for example, NOVA26). This is a separate URL-safe identifier — it can't be taken from the header name. It identifies the event and is how guests join it — it's baked into the QR code and the guest link, and guests will see it, so choose appropriately. It can't be blank, and two events can't share one.</li>
+                  <li>Under <strong>Logo for this event</strong>, upload your logo. On the big screen it comes in three sizes — Small (72px), Medium (110px), and Large (150px) — with a separate size picker for phones (28–88px). The logo position picker (Left / Centered / Above header) controls the Display header only; on the guest page the logo is always centered. An uploaded logo always shows — if you don't want one, use <strong>Remove logo</strong>. The header preview shows exactly how it will look on the big screen.</li>
                   <li>Pick your <strong>colors</strong> — the Display, guest page, and buttons all follow them.</li>
                   <li>When you're ready, flip the event <strong>LIVE</strong>. The form won't save with a blank unique name, and the event can't go live without one.</li>
                 </ol>
-                <p>The Host screens are protected by a host passcode you set the first time you open Host — it's the only lock on Host, so keep it to yourself. The passcode locks Host, the DJ overlay, Customize and Exports. The Display, the guest page and the Instructions are never gated.</p>
+                <p>The host passcode you set the first time you open Host locks Host, the DJ overlay, Customize, and Exports — it's the only lock on those screens, so keep it to yourself. The Display, the guest page, and Instructions are never gated.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1031,11 +1030,11 @@
                 <h3><span class="pnum">03</span>Put the Display on the projector</h3>
                 <ol>
                   <li>In Host, in the <strong>Display windows</strong> section, click <strong>Send to projector</strong>.</li>
-                  <li>ShoutTide opens the Display in its own window, straight onto your second screen, maximized (Chrome/Edge ask for one permission the first time). In other browsers, drag the new window onto the projector screen. It opens maximized only — true fullscreen needs a click or keypress inside the Display window, and Host shows the message “Click in the 2nd display's window to go full screen.”</li>
+                  <li>ShoutTide opens the Display in its own window, straight onto your second screen, maximized (Chrome/Edge ask for one permission the first time). It opens maximized only — true fullscreen needs a click or keypress inside the Display window, and Host shows the message "Click in the 2nd display's window to go full screen." In other browsers, drag the new window onto the projector screen and fullscreen it yourself.</li>
                   <li>Clicking <strong>Send to projector</strong> again just focuses the same window — it never opens a duplicate.</li>
-                  <li>If the Display opens windowed instead of fullscreen, click anywhere on the Display window once — or press a key inside it — it retries true fullscreen on that first click or keypress. A small hint chip on the Display reminds you; no F11 needed.</li>
+                  <li>If the Display opens windowed instead of fullscreen, click anywhere on the Display window once, or press a key — it retries true fullscreen on that first click or keypress. A small hint chip on the Display reminds you; no F11 needed.</li>
                 </ol>
-                <p>The Display is clean projector output — no controls, toggles, or tabs on it, ever. Everything is controlled from Host and Customize, and the Display follows live. Keep Host on your laptop screen for moderating. If another app takes over the second display and Chrome drops the Display out of fullscreen, the window fills itself and a persistent “Full screen was lost — click anywhere on this window to restore it” note stays on screen; it retries true fullscreen when the window comes back to the front, on your next click or keypress inside it. Host shows a “projector Display is NOT full screen” warning until it's back.</p>
+                <p>The Display is clean projector output — no controls, toggles, or tabs on it, ever. Everything is controlled from Host and Customize, and the Display follows live. Keep Host on your laptop screen for moderating. If you open the DJ overlay pop-out while the Display is fullscreen and the Display drops out of fullscreen, the window fills itself and a persistent "Full screen was lost — click anywhere on this window to restore it" note stays on screen; it retries true fullscreen on a click or keypress when the window comes back to the front, and Host shows a "projector Display is NOT full screen" warning until it's back.</p>
                 <div class="tip"><strong>Don't</strong> run Host and Display as two tabs in the same browser window — switching tabs unmounts the Display and kills the screen-share capture. Always use Send to projector so the Display gets its own window.</div>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
@@ -1048,10 +1047,10 @@
                   <li>In Host's <strong>Display windows</strong> section, turn each window on or off individually — show all three, or any combination.</li>
                   <li>Use the <strong>Large window</strong> choice to pick which window gets the big slot. Only one window can be large at a time, and no window ever appears twice.</li>
                   <li>The right-hand slots are fixed: slideshow on top, shout-out wall on the bottom. Turning one off leaves its slot empty — the other keeps its own place and size.</li>
-                  <li>If only one window is on, it fills the whole area under the header — that's your fullscreen option for a single window. The header still stays up. You can't enter one-window mode while a poll is running — the “One window at a time” toggle is greyed out and the window toggles can't leave only one window on (enforced by the server).</li>
+                  <li>If only one window is on, it fills the whole area under the header — that's your fullscreen option for a single window. The header still stays up. You can't enter one-window mode while a poll is running — the toggle is greyed out, and the server enforces it too.</li>
                   <li>Turn all three off and the Display shows an <strong>"All windows are hidden"</strong> message under the header — never a blank stage.</li>
                 </ol>
-                <p><strong>Auto-rotate the big window.</strong> In Host's rotation controls you can turn on auto-rotate, pick an interval (15, 30 or 60 seconds), and tick which windows take part — it's off by default. A poll never rotates: its window is excluded, the other windows keep rotating around it, and rotation holds only while the poll is in the big window. If the Display is already in single-window mode when a poll opens, the poll stays off the big screen. While a poll is running, Host shows a white note: “Note: Single window rotation not available while poll is running.”</p>
+                <p><strong>Auto-rotate the big window.</strong> The big window can also rotate on its own every 15, 30, or 60 seconds, with a checkbox for each window you want in the rotation; it's off by default. A poll never rotates — the other windows keep rotating around it, and rotation holds only while the poll is in the big window. If you're already in single-window mode when a poll opens, the poll stays off the big screen. While a poll is running, Host shows a white note: "Note: Single window rotation not available while poll is running."</p>
                 <p>Every window's content is kept in 16:9 shape inside its frame, letterboxed rather than cropped or stretched.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
@@ -1070,13 +1069,13 @@
 
               <article class="manual-part" id="ins-video">
                 <h3><span class="pnum">06</span>The video window</h3>
-                <p>The video window takes its feed from the machine driving the screen. In the controls along the bottom of the video window itself on the Display you pick one of three sources — and you can switch between them at any point in the night, without restarting the Display:</p>
+                <p>The video window takes its feed from the machine driving the screen. You pick one of three sources with the controls along the bottom of the video window itself on the Display (🎥 Camera, 🖥️ Screen, 🎬 File) — they fade out a few seconds after a source starts and return when the pointer moves or you tap over the video pane — and you can switch between them at any point in the night, without restarting the Display:</p>
                 <ul>
                   <li><strong>Live camera</strong> — any webcam or capture device the machine can see.</li>
                   <li><strong>Screen capture</strong> — share a window or your whole screen, such as your DJ software's video output (Virtual DJ, Serato) or a media player window.</li>
                   <li><strong>Media file</strong> — play a video file straight from the machine, such as a promo clip or a music video.</li>
                 </ul>
-                <p>To pick or switch a source, use the controls along the bottom of the video window itself on the Display (🎥 Camera, 🖥️ Screen, 🎬 File) — they fade out a few seconds after a source starts and return when the pointer moves or you tap over the video pane — choose the source, and the Display updates straight away — the window keeps its size and position; only the picture changes.</p>
+                <p>To pick or switch a source, use the controls along the bottom of the video window itself on the Display (🎥 Camera, 🖥️ Screen, 🎬 File) — they fade out a few seconds after a source starts and return when the pointer moves or you tap over the video pane. Choose the source and the Display updates straight away — the window keeps its size and position; only the picture changes.</p>
                 <p><strong>For the tightest picture from Virtual DJ or Serato:</strong> browser screen sharing adds a noticeable delay, so send the video as Spout or NDI instead — with almost no lag. ShoutTide can't receive Spout or NDI directly, so a free bridge presents the feed as an ordinary webcam and you pick it with the video window's Camera button. Virtual DJ supports both through extensions: NDI from Config → Extensions → Effects → Video, then NDI Webcam Input (free, part of NDI Tools) presents it as a webcam; Spout via the community VDJSpout plugins, then Spout2NDI (free) turns it into NDI for NDI Webcam Input — or capture it in OBS with the Spout plugin and use OBS Virtual Camera. On Windows, Serato doesn't send Spout or NDI natively — point the free NDI Screen Capture at the Serato video window and let NDI Webcam Input present it as a webcam, or capture the window in OBS and use OBS Virtual Camera. Either way the feed arrives as an ordinary camera, so you just pick it in the video window.</p>
                 <p><strong>Action cameras (GoPro / DJI).</strong> Many DJs want to use a GoPro or DJI action cam as the video source — both end up as an ordinary webcam, so you pick them with the video window's <strong>Camera</strong> button like any webcam.</p>
                 <ul>
@@ -1126,7 +1125,7 @@
                   <li>Close the poll and the window goes straight back to its normal content.</li>
                 </ol>
                 <p>If the window you picked is switched off, the poll falls back to Shout Outs; if that's off too, the poll simply doesn't show on the Display. Shout-outs aren't lost while a poll covers the wall — they keep arriving, can still be moderated, and the wall picks up from the latest posts when the poll closes.</p>
-                <p><strong>Polls and rotation.</strong> A poll never rotates — its window is excluded from auto-rotate while the other windows keep rotating around it, and rotation holds only while the poll is in the big window. While a poll is running, the Display can't enter one-window mode: the “One window at a time” toggle is greyed out and the window toggles can't leave only one window on (enforced by the server). If the Display is already in single-window mode when a poll opens, the poll stays off the big screen.</p>
+                <p><strong>Polls and rotation.</strong> A poll never rotates with the big window — the other windows keep rotating around it. You can't enter one-window mode while a poll is running (the toggle is greyed out, and the server enforces it too); if you're already in single-window mode when a poll opens, the poll stays off the big screen until another window is back on.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1139,8 +1138,8 @@
                   <li>Approve, reject, delete, and reply from the work window exactly as in Host.</li>
                   <li>To shrink back, use the solid shrink bar pinned to the top of the work window (there's a second shrink button at the bottom of the queue) — it returns to the strip instead of closing.</li>
                 </ol>
+                <p><strong>Reset overlay position (top-center).</strong> This clears the stored spot and arms a flag so the next pop-out reopens with the browser's default placement, ignoring the remembered spot. No site can force an exact spot — drag the overlay to top-center once and it's remembered from then on.</p>
                 <p>The overlay stays up for the whole session. Park the strip over your DJ software, not over the Windows taskbar — parked there it would cover Start and search and take their clicks.</p>
-                <p><strong>Reset overlay position (top-center).</strong> If the strip keeps landing somewhere unhelpful, use <strong>Reset overlay position (top-center)</strong> in Host: it clears the stored spot and arms a flag so the next pop-out reopens with the browser's default placement, ignoring the spot the browser remembered. No site can force an exact spot — the strip lands at the browser's default position, you drag it to top-center once, and that spot is remembered.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1149,11 +1148,11 @@
                 <p>Guests scan the QR code in the Display header and land on the guest page — no app, no account, no history of anyone else's posts. From the top, the page is:</p>
                 <ol>
                   <li>Your <strong>follow link</strong> (if you've set one in Customize) at the very top, styled as a button in your accent color.</li>
-                  <li><strong>Join our mailing list</strong> — the mailing-list button, directly below the follow link. Tapping it opens the mailing-list pop-up — the only way to join the list. The guest ticks “Yes — Join mailing list” to opt in; joining is optional and separate from sending a shout-out.</li>
+                  <li>The <strong>Join our mailing list</strong> button directly below it — tapping it opens the mailing-list pop-up, which is the only way to join the list. Joining is optional and separate from sending a shout-out: a guest can join the list on its own without sending anything.</li>
                   <li><strong>SEND TO SCREEN</strong> — the shout-out box. The fields are <strong>Name (Optional)</strong> and <strong>Your Message (Optional)</strong>, with no example text in them, plus two photo buttons — <strong>Upload</strong> and <strong>Open Camera</strong>, both with the camera icon — and a <strong>SEND IT!</strong> button. <strong>No name is required:</strong> leave Name blank and the shout-out shows as "Guest" in Host. A shout-out still needs something to show — message text or a photo (text only, photo only, or both all work).</li>
                   <li><strong>🎵 REQUEST A SONG</strong> — its own box directly under SEND TO SCREEN, just for the song. No name is required here either; a nameless request shows as "Guest".</li>
                   <li><strong>CAST YOUR VOTE!</strong> — the voting box, shown whenever a poll is open.</li>
-                  <li><strong>Your shout-outs tonight</strong> — their own posts, plus any reply you've sent them — at the very bottom, below the poll.</li>
+                  <li><strong>Your shout-outs tonight</strong> at the very bottom, below the poll — their own posts, plus any reply you've sent them.</li>
                 </ol>
                 <p>An email is only stored if the guest ticks the opt-in, and it only ever appears beside that guest's shout-out in Host — never on the Display or the guest page.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
@@ -1164,13 +1163,14 @@
                 <ul>
                   <li><strong>Export emails</strong> (Exports tab, All Access) downloads a spreadsheet-ready file (name, email, event, date) of guests who opted in only — including guests who joined the list without sending a shout-out.</li>
                   <li><strong>Download photos</strong> (Exports tab, All Access) downloads every photo guests sent in as a single guest-photos.zip, each file named with the sender and the time it arrived. Waiting and approved photos are included; rejected ones are left out. The button stays greyed out until the first photo arrives.</li>
+                  <li><strong>Branded image downloads</strong> (Exports tab, All Access) — each downloaded guest photo comes out with your event logo and tagline in a solid top band in your header colors, the full photo below it, and any shout-out text overlaid at the bottom. Turn it off with the "Branded image downloads" switch on the Exports tab to get the clean originals.</li>
                 </ul>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
               <article class="manual-part" id="ins-customize">
                 <h3><span class="pnum">13</span>Customize, venues &amp; plans</h3>
-                <p>The Customize tab holds everything per event: event details, the logo, your colors, and these extras. Each Customize section has a white HELP link at the bottom that opens the related Instructions chapter in a new tab.</p>
+                <p>The Customize tab holds everything per event: event details, the logo, your colors, and these extras:</p>
                 <ul>
                   <li><strong>Guest section titles</strong> — a separate color picker (under Guest page border in Customize) that controls just the guest page's section titles — SEND TO SCREEN, 🎵 REQUEST A SONG, and CAST YOUR VOTE! — on its own, apart from the Primary accent. The Main text color covers body text like "Your shout-outs tonight", not those titles.</li>
                   <li><strong>Link to anywhere</strong> (All Access) — point the guest page's follow button at your social pages, your website, client's website, a Linktree, or anywhere else. Leave the field blank to remove it. On the Free plan the button points to shouttide.com.</li>
@@ -1179,6 +1179,7 @@
                   <li><strong>Plans</strong> — your current plan, what each tier includes, and where to upgrade. Your plan sets your monthly event count, guests per event, and photo shout-outs per event; the All Access features above unlock on that tier.</li>
                   <li><strong>Refer ShoutTide</strong> — your personal referral code with a copy button: a new DJ gets 50% off their first month, and you get a free month when they subscribe.</li>
                 </ul>
+                <p>Each Customize section has a white HELP link at the bottom that opens the related Instructions chapter in a new tab.</p>
                 <p><strong>What counts as an event?</strong> An event uses one of your monthly events when you go live with it on a calendar day. Setting up, customizing, and previewing never count — only flipping the LIVE switch does. Turning it off and back on the same day still counts as one; going live on another day, even for the same event, uses another.</p>
                 <p><strong>Testing doesn't count.</strong> The way to test without using an event is <strong>Test mode</strong> — the toggle in Host next to the LIVE / OFF AIR button (see Chapter 7). With Test mode on and the event OFF AIR, everything works exactly like live — guests join, shout-outs, photos, song requests, and polls all run — under a big full-screen TEST MODE overlay on the Display, and it never counts as a live event-day. Flip LIVE on when the real night starts: Test mode turns off, and that day counts as one event.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
@@ -1187,8 +1188,8 @@
               <article class="manual-part" id="ins-trouble">
                 <h3><span class="pnum">14</span>Troubleshooting</h3>
                 <ul>
-                  <li><strong>The Display isn't fullscreen.</strong> Click once anywhere on the Display window — or press a key inside it — it retries true fullscreen on that click or keypress. True zero-click fullscreen isn't possible in a browser.</li>
-                  <li><strong>The Display went windowed after opening the overlay.</strong> The Display fills itself and a persistent “Full screen was lost — click anywhere on this window to restore it” note stays on screen; it retries true fullscreen when the window comes back to the front, on your next click or keypress inside it. Host shows a “projector Display is NOT full screen” warning until it's back.</li>
+                  <li><strong>The Display isn't fullscreen.</strong> Click once anywhere on the Display window, or press a key — it retries true fullscreen on that click or keypress. True zero-click fullscreen isn't possible in a browser.</li>
+                  <li><strong>The Display went windowed after opening the overlay.</strong> The window fills itself and a persistent "Full screen was lost — click anywhere on this window to restore it" note stays on screen; it retries true fullscreen on a click or keypress when the window comes back to the front, and Host shows a "projector Display is NOT full screen" warning until it's back.</li>
                   <li><strong>The video window froze after switching views.</strong> Keep the Display in its own window (Send to projector) rather than a tab — the capture is held across view switches, but tab-switching in one window unmounts the Display.</li>
                   <li><strong>A guest's photo won't upload.</strong> ShoutTide reads the photo the moment it's picked and tries several ways to take it, including converting cloud and HEIC photos. If a pick still fails, the message on their phone explains the likely cause — the reliable fallback is to send a screenshot of the photo instead.</li>
                   <li><strong>A pop-out window won't open.</strong> Your browser is likely blocking pop-ups for ShoutTide — allow pop-ups for the site, then click the button again.</li>
@@ -1218,11 +1219,11 @@
                 <li>2 events / month</li>
                 <li>40 guests / event</li>
                 <li>Unlimited slideshow images</li>
+                <li>Shout-outs, song requests &amp; DJ Overlay</li>
                 <li>Video window — connect a camera, screen capture, or a media file</li>
                 <li>1 poll / event</li>
                 <li>10 photo shout-outs / event</li>
                 <li>Logo with a small "Powered by ShoutTide" badge</li>
-                <li>Shout-outs, song requests &amp; DJ Overlay</li>
                 <li>Color controls locked to the defaults</li>
                 <li>Link to anywhere locked to shouttide.com</li>
               </ul>
@@ -1233,11 +1234,11 @@
               <p class="price">$14<small>/mo</small></p>
               <ul>
                 <li>Everything in Free</li>
+                <li>Unlimited shout-outs, song requests &amp; polls</li>
                 <li>4 events / month</li>
                 <li>100 guests / event</li>
                 <li>100 photo shout-outs / event</li>
                 <li>Full logo and color control</li>
-                <li>Unlimited shout-outs, song requests &amp; polls</li>
                 <li>Badge removed</li>
               </ul>
             </div>
@@ -1261,6 +1262,7 @@
                 <li>Edit Link to anywhere button on guest page</li>
                 <li>Audience email export</li>
                 <li>Audience submitted photos export</li>
+                <li>Branded image downloads</li>
                 <li>Saved venue presets</li>
                 <li>AI-moderated posts — scans text and photos</li>
                 <li>Auto-approve all posts without filters</li>
@@ -1479,6 +1481,12 @@
             if (pollStatus) pollStatus.textContent = '';
             return;
           }
+          var activeCount = order.filter(function (k) { return on[k]; }).length;
+          if (activeCount === 1) {
+            pollPane.classList.remove('show');
+            if (pollStatus) pollStatus.textContent = "Poll is on, but the Display is in single-window mode — so the poll stays off the big screen until another window is back on.";
+            return;
+          }
           var effective = null;
           if (on[pollTarget]) effective = pollTarget;
           else if (on.wall) effective = 'wall';
@@ -1489,14 +1497,6 @@
           }
           if (pollPane.parentElement !== wins[effective]) {
             wins[effective].appendChild(pollPane);
-          }
-          var activeCount = order.filter(function (k) { return on[k]; }).length;
-          if (activeCount === 1) {
-            // Already in single-window mode: like the real Display, the
-            // poll stays off the big screen.
-            pollPane.classList.remove('show');
-            if (pollStatus) pollStatus.textContent = 'Poll is on, but the Display is in single-window mode — so the poll stays off the big screen until another window is back on.';
-            return;
           }
           pollPane.classList.toggle('is-big', effective === big);
           pollPane.classList.add('show');
@@ -1596,10 +1596,9 @@
         document.querySelectorAll('[data-toggle]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var k = btn.dataset.toggle;
-            if (pollOn && on[k] && order.filter(function (key) { return on[key]; }).length === 2) {
-              // While a poll is running the real Display can't enter
-              // one-window mode, so neither can this mock-up.
-              if (pollStatus) pollStatus.textContent = 'While a poll is running, the Display can’t enter one-window mode — close the poll first.';
+            var resulting = order.filter(function (key) { return on[key]; }).length + (on[k] ? -1 : 1);
+            if (pollOn && resulting === 1) {
+              if (pollStatus) pollStatus.textContent = "While a poll is running, the Display can't enter one-window mode — close the poll first.";
               return;
             }
             on[k] = !on[k];
