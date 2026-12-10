@@ -359,22 +359,6 @@
       }
       .all-off.show { display: flex; }
 
-      /* ---------- Test mode overlay (giant, full-screen, see-through) ---------- */
-      .test-overlay {
-        position: absolute; inset: 0; z-index: 9;
-        display: none; align-items: center; justify-content: center;
-        overflow: hidden; pointer-events: none;
-      }
-      .test-overlay.show { display: flex; }
-      .test-overlay span {
-        font-weight: 900; text-transform: uppercase;
-        letter-spacing: -0.02em; line-height: 0.95; white-space: nowrap;
-        font-size: clamp(2.6rem, 11.5vw, 9.5rem);
-        color: rgba(255, 46, 136, 0.20);
-        -webkit-text-stroke: 2px rgba(255, 106, 169, 0.65);
-        transform: rotate(-9deg) scale(1.08);
-      }
-
       /* ---------- Live poll (replaces a window while voting is open) ---------- */
       .poll-pane {
         position: absolute; inset: 0; z-index: 6;
@@ -461,8 +445,6 @@
       .mock-note { color: var(--faint); font-size: 0.9rem; margin-top: 12px; }
       #pollStatus:empty { display: none; }
       #pollStatus { color: var(--pink-soft); font-weight: 600; }
-      #testStatus:empty { display: none; }
-      #testStatus { color: var(--pink-soft); font-weight: 600; }
 
       /* ---------- Features ---------- */
       .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 28px; }
@@ -702,12 +684,12 @@
           <p class="lede">ShoutTide puts your audience on the big screen. Guests scan a QR code — no app, no SIM card — and their shout-outs, song requests, and votes appear live on the projector, right alongside your slideshow and video.</p>
           <div class="cta-row">
             <a class="btn" href="#waitlist">Join the waitlist</a>
-            <span class="note">Launching soon for DJs, clubs, and events.</span>
+            <span class="note">Launching soon for DJs, clubs, and arenas.</span>
           </div>
           <div class="hero-points">
             <span>No app to download</span>
             <span>Works over the internet</span>
-            <span>Photos wait for your approval</span>
+            <span>Photos scanned by AI</span>
           </div>
         </div>
         <span class="hero-caption show" id="heroCaption">Stadium · Jumbotron</span>
@@ -848,7 +830,6 @@
               </div>
               </div>
               <div class="all-off" id="allOff" role="status">All windows are hidden</div>
-              <div class="test-overlay" id="testOverlay" aria-hidden="true"><span>Test Mode</span></div>
             </div>
           </div>
 
@@ -871,12 +852,6 @@
                   <button class="chip ghost" type="button" data-big="slides" aria-pressed="false">Slideshow</button>
                 </div>
               </div>
-              <div class="ctl-row">
-                <span class="ctl-label">Test mode overlay</span>
-                <div class="chip-row">
-                  <button class="chip" type="button" id="testToggle" aria-pressed="false">Test mode: Off</button>
-                </div>
-              </div>
             </div>
             <div class="ctl-panel">
               <span class="ctl-title">Live poll</span>
@@ -897,7 +872,6 @@
             </div>
           </div>
           <p class="mock-note" id="pollStatus" role="status"></p>
-          <p class="mock-note" id="testStatus" role="status"></p>
           <p class="mock-note">Live mock-up running example content — the header with an example event logo, an overhead DJ feed, rotating venue slides, and shout-outs cycling on the wall. The real Display is a clean projector output with no controls on it, and the video runs locally on the machine driving the screen.</p>
         </div>
       </section>
@@ -905,16 +879,9 @@
       <!-- Features -->
       <section id="features">
         <div class="wrap">
-          <h2>No DJ? No Problem. You are a DJ? Even Better.</h2>
+          <h2>Built for productions—with or without a DJ.</h2>
           <p class="section-lede">Everything a DJ needs to run the room's screen without leaving the music.</p>
           <div class="features">
-            <div class="feature">
-              <span class="tick">✓</span>
-              <div>
-                <h3>Live moderation</h3>
-                <p>Shout outs moderated by AI — on All Access.</p>
-              </div>
-            </div>
             <div class="feature">
               <span class="tick">✓</span>
               <div>
@@ -948,13 +915,6 @@
               <div>
                 <h3>DJ overlay</h3>
                 <p>A tiny always-on-top strip floats over your DJ software and flags new posts waiting for approval, so you never have to switch screens mid-set.</p>
-              </div>
-            </div>
-            <div class="feature">
-              <span class="tick">✓</span>
-              <div>
-                <h3>Email opt-in</h3>
-                <p>Guests can opt in to join a mailing list that you can sell to your client.</p>
               </div>
             </div>
             <div class="feature">
@@ -1035,6 +995,8 @@
                 <li><a href="#ins-guests">What guests see</a></li>
                 <li><a href="#ins-exports">Emails &amp; photo downloads</a></li>
                 <li><a href="#ins-customize">Customize, venues &amp; plans</a></li>
+                <li><a href="#ins-passcode">Host passcode</a></li>
+                <li><a href="#ins-checklist">Gig-night checklist</a></li>
                 <li><a href="#ins-trouble">Troubleshooting</a></li>
               </ol>
             </nav>
@@ -1045,12 +1007,12 @@
                 <p>The short version: eight steps from sign-in to a working wall. Each step links to the chapter with the full detail.</p>
                 <ol class="quick-steps">
                   <li><strong>Create the event.</strong> In <strong>Customize</strong>, add the event name, a unique join name (like NOVA26), your logo, and your colors — then flip the event <strong>LIVE</strong>. <a href="#ins-event">Chapter 2</a></li>
-                  <li><strong>Set your host passcode.</strong> The first time you open <strong>Host</strong>, set the passcode that protects the Host screens. The Display and guest page are never gated. <a href="#ins-event">Chapter 2</a></li>
+                  <li><strong>Set your host passcode.</strong> The first time you open <strong>Host</strong>, set a passcode that prevents snoopy audience members being able to adjust your settings. <a href="#ins-passcode">Chapter 14</a></li>
                   <li><strong>Send the Display to the projector.</strong> In Host's <strong>Display windows</strong> section, click <strong>Send to projector</strong> — then click once on the Display window for true fullscreen. <a href="#ins-projector">Chapter 3</a></li>
                   <li><strong>Choose your windows.</strong> Turn the shout-out wall, slideshow, and video on or off, and pick which one gets the large slot. <a href="#ins-windows">Chapter 4</a></li>
-                  <li><strong>Load the slideshow.</strong> In Host, click <strong>Upload pictures</strong> and pick your images — they're added in folder order (2.jpg before 10.jpg), after any slides already there. <a href="#ins-slideshow">Chapter 5</a></li>
+                  <li><strong>Load the slideshow.</strong> In Host, click <strong>Upload pictures</strong> and pick your images. <a href="#ins-slideshow">Chapter 5</a></li>
                   <li><strong>Pick the video source.</strong> A live camera, a screen capture of your DJ software or a media player window, or a media file — Spout or NDI gives the tightest picture from Virtual DJ or Serato (via a free webcam bridge — see Chapter 6). <a href="#ins-video">Chapter 6</a></li>
-                  <li><strong>Test the loop from your phone.</strong> Turn on <strong>Test mode</strong> in Host (next to LIVE / OFF AIR) so the test runs exactly like live — under a big full-screen TEST MODE overlay on the Display — without using an event-day. Scan the QR in the Display header, send a shout-out and a photo, approve them in Host, and watch them reach the wall. <a href="#ins-host">Chapter 7</a></li>
+                  <li><strong>Test the loop from your phone.</strong> Turn on <strong>Test mode</strong> in Host (next to LIVE / OFF AIR) so the test runs exactly like live without using an event-day. Scan the QR in the Display header, send a shout-out and a photo, approve them in Host, and watch them reach the wall. <a href="#ins-host">Chapter 7</a></li>
                   <li><strong>Run the night.</strong> Moderate from Host, or pop out the <strong>DJ overlay</strong> strip and run the queue from over your DJ software. <a href="#ins-overlay">Chapter 10</a></li>
                 </ol>
                 <p>That's it — you're live. Clear your test posts with <strong>Clear all posts</strong> at the top of the Host queue before the crowd arrives.</p>
@@ -1072,13 +1034,12 @@
                 <h3><span class="pnum">02</span>Create your event</h3>
                 <ol>
                   <li>Open ShoutTide and go to the <strong>Customize</strong> tab.</li>
-                  <li>Under <strong>Event details</strong>, enter the <strong>EVENT NAME FOR HEADER</strong> and <strong>TAGLINE FOR HEADER</strong> — these appear in the Display header.</li>
-                  <li>Create a <strong>unique name for this event</strong> (for example, NOVA26). This is a separate URL-safe identifier — it can't be taken from the header name. It identifies the event and is how guests join it — it's baked into the QR code and the guest link, and guests will see it, so choose appropriately. It can't be blank, and two events can't share one.</li>
+                  <li>Under <strong>Event details</strong>, enter the <strong>EVENT NAME FOR HEADER</strong> and <strong>TAGLINE FOR HEADER</strong> — these appear in the Display header — and the <strong>Video window label</strong>, the label on the video window (e.g. 'DJ CAM — LIVE').</li>
+                  <li>Create a <strong>unique name for this event</strong> (for example, NOVA26). This is a separate URL-safe identifier that identifies the event and is baked into the QR code and the guest link. Guests can see it, so choose appropriately.</li>
                   <li>Under <strong>Logo for this event</strong>, upload your logo. On the big screen it comes in three sizes — Small (72px), Medium (110px), and Large (150px) — with a separate size picker for phones (28–88px). The logo position picker (Left / Centered / Above header) controls the Display header only; on the guest page the logo is always centered. An uploaded logo always shows — if you don't want one, use <strong>Remove logo</strong>. The header preview shows exactly how it will look on the big screen.</li>
                   <li>Pick your <strong>colors</strong> — the Display, guest page, and buttons all follow them.</li>
-                  <li>When you're ready, flip the event <strong>LIVE</strong>. The form won't save with a blank unique name, and the event can't go live without one.</li>
+                  <li>Tap Save text &amp; codes. The unique name is required and must be at least 3 characters — the form won't save with a blank unique name, and the event can't go live without one. When you're ready, flip the event <strong>LIVE</strong>.</li>
                 </ol>
-                <p>The host passcode you set the first time you open Host locks Host, the DJ overlay, Customize, and Exports — it's the only lock on those screens, so keep it to yourself. The Display, the guest page, and Instructions are never gated.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1086,11 +1047,11 @@
                 <h3><span class="pnum">03</span>Put the Display on the projector</h3>
                 <ol>
                   <li>In Host, in the <strong>Display windows</strong> section, click <strong>Send to projector</strong>.</li>
-                  <li>ShoutTide opens the Display in its own window, straight onto your second screen, maximized (Chrome/Edge ask for one permission the first time). It opens maximized only — true fullscreen needs a click or keypress inside the Display window, and Host shows the message "Click in the 2nd display's window to go full screen." In other browsers, drag the new window onto the projector screen and fullscreen it yourself.</li>
-                  <li>Clicking <strong>Send to projector</strong> again just focuses the same window — it never opens a duplicate.</li>
-                  <li>If the Display opens windowed instead of fullscreen, click anywhere on the Display window once, or press a key — it retries true fullscreen on that first click or keypress. A small hint chip on the Display reminds you; no F11 needed.</li>
+                  <li>ShoutTide opens the display in its own window, straight onto your second screen. Click anywhere on the 2nd display window to set full screen.</li>
                 </ol>
                 <p>The Display is clean projector output — no controls, toggles, or tabs on it, ever. Everything is controlled from Host and Customize, and the Display follows live. Keep Host on your laptop screen for moderating. If you open the DJ overlay pop-out while the Display is fullscreen and the Display drops out of fullscreen, the window fills itself and a persistent "Full screen was lost — click anywhere on this window to restore it" note stays on screen; it retries true fullscreen on a click or keypress when the window comes back to the front, and Host shows a "projector Display is NOT full screen" warning until it's back.</p>
+                <p>The order that never fails: pop the overlay out first, then Send to projector and do the one click on the Display window. Full screen entered after the pop-out is never knocked out by it.</p>
+                <p>Adding slideshow pictures can also knock the projector out of full screen — the file-picker dialog does it — but ShoutTide auto-restores full screen the moment the picker closes, whether you picked pictures or cancelled.</p>
                 <div class="tip"><strong>Don't</strong> run Host and Display as two tabs in the same browser window — switching tabs unmounts the Display and kills the screen-share capture. Always use Send to projector so the Display gets its own window.</div>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
@@ -1101,13 +1062,11 @@
                 <p>The video window can connect to three different sources: a <strong>live camera</strong>, a <strong>screen capture</strong> of a DJ software or media player window, or a <strong>media file</strong> played from the machine. You pick the source with the controls along the bottom of the video window itself on the Display (🎥 Camera, 🖥️ Screen, 🎬 File) — they fade out a few seconds after a source starts and return when the pointer moves or you tap over the video pane — and you can switch between them at any point in the night — see <a href="#ins-video">Chapter 6</a>.</p>
                 <ol>
                   <li>In Host's <strong>Display windows</strong> section, turn each window on or off individually — show all three, or any combination.</li>
-                  <li>Use the <strong>Large window</strong> choice to pick which window gets the big slot. Only one window can be large at a time, and no window ever appears twice.</li>
+                  <li>Use the <strong>Large window</strong> choice to pick which window gets the big slot.</li>
                   <li>The right-hand slots are fixed: slideshow on top, shout-out wall on the bottom. Turning one off leaves its slot empty — the other keeps its own place and size.</li>
-                  <li>If only one window is on, it fills the whole area under the header — that's your fullscreen option for a single window. The header still stays up. You can't enter one-window mode while a poll is running — the toggle is greyed out, and the server enforces it too.</li>
-                  <li>Turn all three off and the Display shows an <strong>"All windows are hidden"</strong> message under the header — never a blank stage.</li>
+                  <li>If only one window is on, it fills the whole area under the header. You can't enter one-window mode while a poll is running. The <strong>Header size with one window on</strong> picker (Small / Medium / Large) sets how big that header is: Medium and Large grow the title, QR code and header height; a big logo scales down to fit the compact header rather than stretching it.</li>
                 </ol>
-                <p><strong>Auto-rotate the big window.</strong> The big window can also rotate on its own every 15, 30, or 60 seconds, with a checkbox for each window you want in the rotation; it's off by default. A poll never rotates — the other windows keep rotating around it, and rotation holds only while the poll is in the big window. If you're already in single-window mode when a poll opens, the poll stays off the big screen. While a poll is running, Host shows a white note: "Note: Single window rotation not available while poll is running."</p>
-                <p>Every window's content is kept in 16:9 shape inside its frame, letterboxed rather than cropped or stretched.</p>
+                <p><strong>Auto-rotate the big window.</strong> The big window can also rotate on its own every 15, 30, or 60 seconds, with a checkbox for each window you want in the rotation; it's off by default. A poll never rotates — the other windows keep rotating around it, and rotation holds while the poll is in the big window (in single-window mode it may also hold on the current window until the poll closes). If you're already in single-window mode when a poll opens, the poll stays off the big screen. While a poll is running, Host shows a white note: "Note: Single window rotation not available while poll is running."</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1115,11 +1074,12 @@
                 <h3><span class="pnum">05</span>The slideshow</h3>
                 <ol>
                   <li>In Host, find the slideshow preview and click <strong>Upload pictures</strong>.</li>
-                  <li>Pick your image files — they're added in folder order (2.jpg plays before 10.jpg), appended after any slides already there. Non-image files are skipped, and you'll see a count of anything skipped.</li>
+                  <li>Pick your image files.</li>
                   <li>To change the running order, open <strong>See pictures</strong> in Host and drag a photo by its handle — the grid reorders live as you drag and saves when you let go. Arrow keys nudge a photo one slot at a time. Each photo also has a Remove button there, and <strong>Clear slideshow</strong> deletes every slide at once — its are-you-sure confirmation sits to the right of the Clear button, in the same row.</li>
                   <li>Slides rotate every <strong>10 seconds</strong> on the Display, in the order you've set.</li>
                 </ol>
-                <p>Use 16:9 images for a full-frame look — slides are shown in full, never cropped, so other shapes letterbox. Nothing is drawn over your slides: no titles, captions, labels, or counters appear on the Display or in the Host preview.</p>
+                <p>Adding slideshow pictures can knock the projector out of full screen — the file-picker dialog does it. ShoutTide auto-restores full screen the moment the picker closes, whether you picked pictures or cancelled.</p>
+                <p>Use 16:9 images for a full-frame look — slides are shown in full, never cropped, so other shapes letterbox. Nothing is drawn over your slides: no titles, captions, labels, or counters appear on the Display or in the Host preview. Supported file types: JPG, PNG, WebP, GIF, HEIC, HEIF.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1132,8 +1092,9 @@
                   <li><strong>Media file</strong> — play a video file straight from the machine, such as a promo clip or a music video.</li>
                 </ul>
                 <p>To pick or switch a source, use the controls along the bottom of the video window itself on the Display (🎥 Camera, 🖥️ Screen, 🎬 File) — they fade out a few seconds after a source starts and return when the pointer moves or you tap over the video pane. Choose the source and the Display updates straight away — the window keeps its size and position; only the picture changes.</p>
-                <p><strong>For the tightest picture from Virtual DJ or Serato:</strong> browser screen sharing adds a noticeable delay, so send the video as Spout or NDI instead — with almost no lag. ShoutTide can't receive Spout or NDI directly, so a free bridge presents the feed as an ordinary webcam and you pick it with the video window's Camera button. Virtual DJ supports both through extensions: NDI from Config → Extensions → Effects → Video, then NDI Webcam Input (free, part of NDI Tools) presents it as a webcam; Spout via the community VDJSpout plugins, then Spout2NDI (free) turns it into NDI for NDI Webcam Input — or capture it in OBS with the Spout plugin and use OBS Virtual Camera. On Windows, Serato doesn't send Spout or NDI natively — point the free NDI Screen Capture at the Serato video window and let NDI Webcam Input present it as a webcam, or capture the window in OBS and use OBS Virtual Camera. Either way the feed arrives as an ordinary camera, so you just pick it in the video window.</p>
-                <p><strong>Action cameras (GoPro / DJI).</strong> Many DJs want to use a GoPro or DJI action cam as the video source — both end up as an ordinary webcam, so you pick them with the video window's <strong>Camera</strong> button like any webcam.</p>
+                <p><strong>Video window label</strong> — the label on the video window (e.g. 'DJ CAM — LIVE'). Change the window's on-screen label in Customize → Event details → Video window label.</p>
+                <p><strong>For the tightest picture from Virtual DJ or Serato:</strong> browser screen sharing adds a noticeable delay, so send the video as <a href="https://spout2.com/" target="_blank" rel="noopener noreferrer">Spout</a> or <a href="https://ndi.video/tools/" target="_blank" rel="noopener noreferrer">NDI</a> instead — with almost no lag. ShoutTide can't receive Spout or NDI directly, so a free bridge presents the feed as an ordinary webcam and you pick it with the video window's Camera button. Virtual DJ supports both through extensions: NDI from Config → Extensions → Effects → Video, then <a href="https://ndi.video/tools/webcam-input/" target="_blank" rel="noopener noreferrer">NDI Webcam Input</a> (free, part of <a href="https://ndi.video/tools/" target="_blank" rel="noopener noreferrer">NDI Tools</a>) presents it as a webcam; Spout via the community <a href="https://virtualdj.com/forums/198486/VirtualDJ_Plugins/Spout_for_Virtual_DJ.html?page=1" target="_blank" rel="noopener noreferrer">VDJSpout plugins</a>, then <a href="https://spout.zeal.co/" target="_blank" rel="noopener noreferrer">Spout2NDI</a> (free) turns it into NDI for <a href="https://ndi.video/tools/webcam-input/" target="_blank" rel="noopener noreferrer">NDI Webcam Input</a> — or capture it in <a href="https://obsproject.com/download" target="_blank" rel="noopener noreferrer">OBS</a> with the <a href="https://hysenlabs.com/projects/off-world-live-obs-spout2-plugin" target="_blank" rel="noopener noreferrer">Spout plugin</a> and use <a href="https://obsproject.com/download" target="_blank" rel="noopener noreferrer">OBS Virtual Camera</a>. On Windows, Serato doesn't send Spout or NDI natively — point the free <a href="https://ndi.video/tools/" target="_blank" rel="noopener noreferrer">NDI Screen Capture</a> at the Serato video window and let <a href="https://ndi.video/tools/webcam-input/" target="_blank" rel="noopener noreferrer">NDI Webcam Input</a> present it as a webcam, or capture the window in <a href="https://obsproject.com/download" target="_blank" rel="noopener noreferrer">OBS</a> and use <a href="https://obsproject.com/download" target="_blank" rel="noopener noreferrer">OBS Virtual Camera</a>. Either way the feed arrives as an ordinary camera, so you just pick it in the video window.</p>
+                <p><strong>Action cameras (GoPro / DJI / Insta360).</strong> Many DJs want to use a GoPro or DJI action cam as the video source — both end up as an ordinary webcam, so you pick them with the video window's <strong>Camera</strong> button like any webcam.</p>
                 <ul>
                   <li><strong>DJI Osmo Action 3, 4 and 5 Pro (and Osmo Pocket 3)</strong> — webcam mode is built in. Plug in USB-C, tap <strong>Webcam</strong> on the camera screen, and the camera appears as a webcam (<strong>"UVC Camera"</strong>) with no software to install, at 1080p30.</li>
                   <li><strong>GoPro Hero 8 through 13 Black</strong> — install GoPro's free <strong>Webcam</strong> desktop utility on the gig machine first. Plug in USB-C and the camera appears as <strong>"GoPro Camera"</strong>, also 1080p30. The budget HERO (2024) does not support webcam mode.</li>
@@ -1145,6 +1106,7 @@
 
               <article class="manual-part" id="ins-host">
                 <h3><span class="pnum">07</span>Running the night from Host</h3>
+                <p>The status strip at the top of Host carries the <strong>LIVE / OFF AIR</strong> switch and the <strong>Test mode</strong> button, and the Host tab itself carries a badge with the waiting count. New song requests flag themselves too: the Host tab shows a <strong>"🎵 N new"</strong> pill until you open the shout-out lists, where the requests live.</p>
                 <p>Every shout-out lands in the Host moderation queue. How it gets to the wall depends on what it is:</p>
                 <ul>
                   <li><strong>Plain text</strong> goes straight to the wall, unless it trips the built-in profanity check — flagged posts wait in your queue.</li>
@@ -1159,26 +1121,29 @@
                   <li><strong>Reply to guest</strong> — type a reply beside any shout-out and it shows on that guest's phone only, never on the big screen.</li>
                   <li><strong>Clear all posts</strong> — one button at the top of the queue wipes every message and attached photo for the event, with an "Are you sure?" confirmation showing the live count, so the next event starts fresh.</li>
                 </ul>
-                <p>Two switches sit at the top of the queue (All Access): <strong>AI scan</strong> checks every shout-out's text and photos and sends the clean ones straight to the wall, holding anything questionable for you; <strong>Auto-approve everything</strong> lets all posts through unchecked, photos included.</p>
-                <p><strong>Test mode — rehearse the whole night without going live.</strong> Beside the <strong>LIVE / OFF AIR</strong> button in Host sits a <strong>Test mode</strong> toggle. Turn it on while the event is OFF AIR and the event behaves exactly like it's live, so you can run a complete test of the real night: guests can join with the QR code or the guest link, send shout-outs and photos, send song requests, and vote in polls — nothing is blocked or watered down.</p>
-                <p>The one difference is on the Display: a <strong>big, full-screen TEST MODE overlay</strong> covers the whole screen — giant "TEST MODE" lettering spanning the full width of the Display. It's see-through, so you can still watch the wall, the slideshow, the video, and poll results working behind it while you test. That overlay is what makes Test mode useless for a real crowd — which is exactly the point — and <strong>Test mode never counts as a live event-day</strong>, so testing never uses one of your monthly events.</p>
+                <p>The <strong>On the wall now</strong> list sits in its own 480px-tall scrolling section, pinned posts first, so every approved shout-out stays reachable — just scroll. A reject is no longer a one-way door: rejected posts collect in a <strong>Rejected</strong> list under the wall list, each with a <strong>Restore</strong> button that puts it back in the waiting queue. Rejected posts don't count in the waiting or on-the-wall totals.</p>
+                <p>While a moderation tap runs, only the card you're acting on disables — and if a tap is refused, you'll see the error rather than silence.</p>
+                <p>Under the standard rules, the flagged-word check flags text, clean text auto-approves, and every photo waits for your eyes. Two switches sit at the top of the queue (All Access): <strong>AI scan</strong> checks every shout-out's text and photos and sends the clean ones straight to the wall, holding anything questionable for you — OpenAI is the moderation service. AI scan is off by default and entirely your choice: leave it off and no guest content ever leaves ShoutTide. <strong>Auto-approve everything</strong> lets all posts through unchecked, photos included — it carries a warning for a reason, and most DJs leave it off.</p>
+                <p><strong>Extra flagged words</strong> — tap that row in the Moderation queue to add your own words for this event; tap a word's × to remove it. The built-in words always apply and aren't listed. Your additions belong to the event, so loading a saved venue doesn't change them, and matching is whole-word only.</p>
+                <p><strong>Test mode — rehearse the whole night without going live.</strong> Beside the <strong>LIVE / OFF AIR</strong> button in Host sits a <strong>Test mode</strong> toggle. Turn it on while the event is OFF AIR and the event behaves exactly like it's live, so you can run a complete test of the real night: guests can join with the QR code or the guest link, send shout-outs and photos, send song requests, and vote in polls — nothing is blocked or watered down. The event needs its unique name set first, because guests join a test through the same QR code and link as the real thing — and guests see a small testing note at the top of the guest page ("Testing — the DJ is trying things out…").</p>
+                <p>On the Display, a <strong>big, full-screen TEST MODE overlay</strong> covers the whole screen — giant "TEST MODE" lettering spanning the full width of the Display. It's see-through, so you can still watch the wall, the slideshow, the video, and poll results working behind it while you test. That overlay is what makes Test mode useless for a real crowd — which is exactly the point — and <strong>Test mode never counts as a live event-day</strong>, so testing never uses one of your monthly events.</p>
                 <p>When you're done testing, flip <strong>LIVE</strong> on: that turns Test mode off automatically, the overlay disappears, and the same event runs for real — no second test event to set up, and nothing to re-enter.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
               <article class="manual-part" id="ins-songs">
                 <h3><span class="pnum">08</span>Song requests</h3>
-                <p>Song requests are kept completely separate from shout-outs. Guests send them from their own box on the guest page — the <strong>🎵 REQUEST A SONG</strong> box, directly under the SEND TO SCREEN shout-out box — and no name is required; a nameless request shows as "Guest", just like a nameless shout-out. You'll find them in Host's dedicated <strong>Song requests</strong> section, each listed in full — who asked, the song, when it arrived — with a Delete button and a reply box. Requests never appear on the shout-out wall.</p>
+                <p>Song requests appear in the Overlay tab as basic text under the Song Requests icon.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
               <article class="manual-part" id="ins-polls">
                 <h3><span class="pnum">09</span>Polls &amp; voting</h3>
                 <ol>
-                  <li>In Host's <strong>Live poll</strong> panel, write your question and up to four answers in the New Poll Question form, then launch it.</li>
+                  <li>In Host's <strong>Live poll</strong> panel, write your question and up to four answers in the New Poll Question form — the options are entered comma-separated — then launch it.</li>
                   <li>Use the <strong>Show poll results in</strong> picker to choose which window the poll takes over — Shout Outs (the default), Slideshow, or Video.</li>
                   <li>While voting is open, the question and live results replace that window in its own slot. Guests vote from the voting box on the guest page.</li>
-                  <li>Close the poll and the window goes straight back to its normal content.</li>
+                  <li>Tap <strong>Close voting</strong> to end the poll and the window goes straight back to its normal content — or tap <strong>Re-open voting</strong> to run it again.</li>
                 </ol>
                 <p>If the window you picked is switched off, the poll falls back to Shout Outs; if that's off too, the poll simply doesn't show on the Display. Shout-outs aren't lost while a poll covers the wall — they keep arriving, can still be moderated, and the wall picks up from the latest posts when the poll closes.</p>
                 <p><strong>Polls and rotation.</strong> A poll never rotates with the big window — the other windows keep rotating around it. You can't enter one-window mode while a poll is running (the toggle is greyed out, and the server enforces it too); if you're already in single-window mode when a poll opens, the poll stays off the big screen until another window is back on.</p>
@@ -1189,11 +1154,12 @@
                 <h3><span class="pnum">10</span>The DJ overlay</h3>
                 <p>The overlay lets you run the night without leaving your DJ software. In Host's Display windows section you'll find the launch buttons on one row: <strong>Pop out software overlay</strong> and <strong>Send to projector</strong>.</p>
                 <ol>
-                  <li>Click <strong>Pop out software overlay</strong> — a tiny strip (about 240px wide) floats over your DJ software, icons only: a waiting-count badge for shout-outs, a music note with a static NEW badge when a song request arrives, and a LIVE dot. There's no beep — notifications are visual only, with static badges and nothing blinking or flashing.</li>
+                  <li>Click <strong>Pop out software overlay</strong> — a tiny strip (about 240px wide) floats over your DJ software, icons only: a waiting-count badge for shout-outs, a music note with a static NEW badge when a song request arrives, a poll-vote total, and a LIVE dot. The message icon is greyed out when the queue is empty, and lit in your primary color with the waiting count when a post needs you; when a shout-out arrives, the strip gets a solid outline in your primary color. There's no beep — notifications are visual only, with static badges and nothing blinking or flashing.</li>
                   <li>Click the strip to open the <strong>work window</strong> (~480×640) with the full queue. It has two tabs only — <strong>Shout-outs</strong> and <strong>Song requests</strong>. Requests only ever appear on their own tab; the Song requests tab shows a static "N new" badge counting requests since you last pressed it, and pressing the tab clears it.</li>
                   <li>Approve, reject, delete, and reply from the work window exactly as in Host.</li>
                   <li>To shrink back, use the solid shrink bar pinned to the top of the work window (there's a second shrink button at the bottom of the queue) — it returns to the strip instead of closing.</li>
                 </ol>
+                <p>The work window has a <strong>LIVE</strong> on/off toggle of its own. You can also work from the <strong>🎧 Overlay</strong> tab, which shows the full work window in-page. The buttons keep their wording whether the overlay is open or not.</p>
                 <p><strong>Reset overlay position (top-center).</strong> This clears the stored spot and arms a flag so the next pop-out reopens with the browser's default placement, ignoring the remembered spot. No site can force an exact spot — drag the overlay to top-center once and it's remembered from then on.</p>
                 <p>The overlay stays up for the whole session. Park the strip over your DJ software, not over the Windows taskbar — parked there it would cover Start and search and take their clicks.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
@@ -1217,10 +1183,11 @@
               <article class="manual-part" id="ins-exports">
                 <h3><span class="pnum">12</span>Emails &amp; photo downloads</h3>
                 <ul>
-                  <li><strong>Export emails</strong> (Exports tab, All Access) downloads a spreadsheet-ready file (name, email, event, date) of guests who opted in only — including guests who joined the list without sending a shout-out.</li>
+                  <li><strong>Export emails</strong> (Exports tab, All Access) downloads a spreadsheet-ready file (name, email, event, date) of guests who opted in only — including guests who joined the list without sending a shout-out. One row per person — repeat addresses are merged.</li>
                   <li><strong>Download photos</strong> (Exports tab, All Access) downloads every photo guests sent in as a single guest-photos.zip, each file named with the sender and the time it arrived. Waiting and approved photos are included; rejected ones are left out. The button stays greyed out until the first photo arrives.</li>
-                  <li><strong>Event branded image exports</strong> (Exports tab, All Access) — each downloaded guest photo comes out with your event logo and tagline in a solid top band in your header colors, the full photo below it, and any shout-out text overlaid at the bottom. Turn it off with the "Event branded image exports" switch on the Exports tab to get the clean originals.</li>
+                  <li><strong>Event branded image exports</strong> (Exports tab, All Access) — each downloaded guest photo comes out with your event logo and tagline in a solid top band in your header colors, the full photo below it, any shout-out text overlaid at the bottom, and a slim border in that same header color framing the whole picture — nothing in the picture is covered, the exported image is just a little taller and wider, like a framed card. Photo-only shout-outs get the band and border alone. Turn it off with the "Event branded image exports" switch on the Exports tab to get the clean originals.</li>
                 </ul>
+                <p>Both downloads are All Access features. On Free, Pro, and Plus the buttons are locked — but collecting is never locked: guests can join the mailing list and send photos on every plan, and everything you've collected is kept. Upgrade to All Access and it all becomes exportable at once.</p>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
@@ -1231,8 +1198,24 @@
                   <li><strong>Guest section titles</strong> — a separate color picker (under Guest page border in Customize) that controls just the guest page's section titles — SEND TO SCREEN, 🎵 REQUEST A SONG, and CAST YOUR VOTE! — on its own, apart from the Primary accent. The Main text color covers body text like "Your shout-outs tonight", not those titles.</li>
                   <li><strong>Link to anywhere</strong> (All Access) — point the guest page's follow button at your social pages, your website, client's website, a Linktree, or anywhere else. Leave the field blank to remove it. On the Free plan the button points to shouttide.com.</li>
                   <li><strong>Email invitation text</strong> — edit the line shown in the guest page's mailing-list pop-up (up to 120 characters); clear it to restore the default.</li>
-                  <li><strong>Saved venues</strong> (All Access) — save an event's colors, logo, logo size and position, event name, unique join name, and link as a venue preset, then recall it all for the next night at that venue. Everything stays editable after applying. Window layout isn't part of a venue. Each saved venue can be locked with its own independent PIN (4–8 digits) — no PIN is shared between venues. Locking a venue with no PIN asks you to set a new one, typed twice; locking one that already has a PIN asks for that venue's PIN once. Change PIN changes only that venue's PIN, and removing a PIN unlocks only that venue.</li>
-                  <li><strong>Plans</strong> — your current plan, what each tier includes, and where to upgrade. Your plan sets your monthly event count, guests per event, and text and photo shout-outs per event (Free includes 40 text shout-outs / event and 10 photo shout-outs / event); the All Access features above unlock on that tier.</li>
+                  <li><strong>Saved venues</strong> (All Access) — save an event's colors, logo, logo size and position, event name, unique join name, and link as a venue preset, then recall it all for the next night at that venue. Everything stays editable after applying. Window layout isn't part of a venue.
+                    <ul>
+                      <li>The logo is saved as the venue's own copy, so later logo changes don't rewrite it.</li>
+                      <li>If you've typed unsaved edits into Event details, loading a venue asks first. Loading a venue also puts its name in the Save field — tweak the branding and tap <strong>Save venue</strong>, and the saved venue itself is updated, no duplicate; type a brand-new name instead to save a separate venue. The app remembers the last venue you loaded or saved for each event — open Customize on any machine and that venue's name is already sitting in the Save field; if that venue gets deleted, the field just opens blank.</li>
+                      <li>Each saved venue can be locked with its own independent PIN (4–8 digits) — no PIN is shared between venues. Locking a venue with no PIN asks you to set a new one, typed twice; locking one that already has a PIN asks for that venue's PIN once. The lock button opens a menu — hover on desktop, tap on touch — that closes when you pick something, tap elsewhere, or press Esc.</li>
+                      <li><strong>Unlock</strong> asks for that venue's PIN and unlocks only that venue — the venue keeps its PIN, so locking it again asks for the same PIN. <strong>Change PIN</strong> asks for that venue's current PIN, then the new PIN (4–8 digits) typed twice, and changes only that venue's PIN. <strong>Remove PIN</strong> asks for that venue's PIN, unlocks only that venue, and clears its PIN.</li>
+                      <li><strong>Delete</strong> on a locked venue asks for that venue's PIN first and only deletes on the correct PIN — a wrong PIN is refused and the venue stays. Deleting an unlocked venue needs no PIN, just tap Delete in the menu again to confirm. A wrong PIN anywhere is refused and nothing changes.</li>
+                      <li>Saving, loading, locking, and deleting venues is All Access only — the section is greyed out on other plans. Venues you've saved stay stored if your plan drops; you just can't use or change them until All Access is picked again.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Plans</strong> — your current plan, what each tier includes, and where to upgrade. Your plan sets your monthly event count, guests per event, and text and photo shout-outs per event; the All Access features above unlock on that tier.
+                    <ul>
+                      <li><strong>Free</strong> — 2 events / month, 40 guests / event, 1 poll / event, 40 text shout-outs / event and 10 photo shout-outs / event, unlimited slideshow images, shout-outs, song requests and the DJ overlay, and the video window. Custom logo with a small "Powered by ShoutTide" badge; color controls locked to the defaults; the Link to anywhere button on the guest page locked to shouttide.com.</li>
+                      <li><strong>Pro</strong> — everything in Free, plus 4 events / month, 100 guests / event, 100 photo shout-outs / event, unlimited text shout-outs, song requests and polls, full logo and color control, and the badge removed.</li>
+                      <li><strong>Plus</strong> — everything in Pro, plus unlimited events, unlimited guests, and unlimited photo shout-outs.</li>
+                      <li><strong>All Access</strong> — everything in Plus, plus editing the Link to anywhere button on the guest page, audience email export, photo downloads, event branded image exports, saved venue presets, AI scan (AI-moderated posts — scans text and photos), and auto-approve all posts without filters.</li>
+                    </ul>
+                  </li>
                   <li><strong>Refer ShoutTide</strong> — your personal referral code with a copy button: a new DJ gets 50% off their first month, and you get a free month when they subscribe.</li>
                 </ul>
                 <p>Each Customize section has a white HELP link at the bottom that opens the related Instructions chapter in a new tab.</p>
@@ -1241,14 +1224,47 @@
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
               </article>
 
-              <article class="manual-part" id="ins-trouble">
-                <h3><span class="pnum">14</span>Troubleshooting</h3>
+              <article class="manual-part" id="ins-passcode">
+                <h3><span class="pnum">14</span>Host passcode</h3>
+                <p>The guest link is public by design — anyone with the QR code can join — so the operator screens are locked behind a host passcode. It's the only lock on the operator screens, because there's no account sign-in yet.</p>
                 <ul>
+                  <li>You set it the first time you open the host screens.</li>
+                  <li>Each device asks once per browser session.</li>
+                  <li>Only a salted hash is stored — never the passcode itself.</li>
+                  <li>Guests are never asked for it, and the Display never needs it.</li>
+                </ul>
+                <p><strong>Forgot it?</strong> There's no reset inside the app: changing or removing the passcode needs the current one, so keep it somewhere safe.</p>
+                <a class="back-to-top" href="#instructions">↑ Back to top</a>
+              </article>
+
+              <article class="manual-part" id="ins-checklist">
+                <h3><span class="pnum">15</span>Gig-night checklist</h3>
+                <ol>
+                  <li>Open ShoutTide on the screen machine and a spare laptop, and enter the passcode once on each. Keep your phone handy as the guest-test device.</li>
+                  <li>Confirm the event is <strong>LIVE</strong>, the windows you want are on, and the right one is in the big slot.</li>
+                  <li><strong>Send to projector</strong>, then do the one click on the Display window for true fullscreen.</li>
+                  <li>Run the test loop in <strong>Test mode</strong> — send a shout-out and a photo, launch a test poll, and vote — then go <strong>LIVE</strong>.</li>
+                  <li>Start the video source and check the framing.</li>
+                  <li>Confirm guest connectivity — venue Wi-Fi or phone signal.</li>
+                  <li><strong>Clear all posts</strong> before the night so the wall starts fresh.</li>
+                </ol>
+                <a class="back-to-top" href="#instructions">↑ Back to top</a>
+              </article>
+
+              <article class="manual-part" id="ins-trouble">
+                <h3><span class="pnum">16</span>Troubleshooting</h3>
+                <ul>
+                  <li><strong>The page won't load.</strong> Check the connection and reload; if the venue Wi-Fi is the problem, try phone data or another device.</li>
+                  <li><strong>A guest can't join.</strong> Check the event is LIVE in Host, and that the unique name is set. If a scan opens a different event, the Display is showing the wrong one.</li>
+                  <li><strong>Voting seems missing.</strong> Voting only exists while a poll exists. Launch one in Host → Live poll and the vote box appears on the guest page; the Audience tab always shows where it will land.</li>
+                  <li><strong>The video source picker disappeared.</strong> That's by design once the picture is playing. Move the pointer or tap over the video window and it comes back.</li>
+                  <li><strong>Virtual DJ's video output window covers the ShoutTide browser window.</strong> Set the VDJ video window to preview only. NDI still receives the feed because it takes the master video mix.</li>
+                  <li><strong>You're locked out of Host.</strong> See "Forgot it?" in the <a href="#ins-passcode">Host passcode</a> section above.</li>
                   <li><strong>The Display isn't fullscreen.</strong> Click once anywhere on the Display window, or press a key — it retries true fullscreen on that click or keypress. True zero-click fullscreen isn't possible in a browser.</li>
                   <li><strong>The Display went windowed after opening the overlay.</strong> The window fills itself and a persistent "Full screen was lost — click anywhere on this window to restore it" note stays on screen; it retries true fullscreen on a click or keypress when the window comes back to the front, and Host shows a "projector Display is NOT full screen" warning until it's back.</li>
                   <li><strong>The video window froze after switching views.</strong> Keep the Display in its own window (Send to projector) rather than a tab — the capture is held across view switches, but tab-switching in one window unmounts the Display.</li>
                   <li><strong>A guest's photo won't upload.</strong> ShoutTide reads the photo the moment it's picked and tries several ways to take it, including converting cloud and HEIC photos. If a pick still fails, the message on their phone explains the likely cause — the reliable fallback is to send a screenshot of the photo instead.</li>
-                  <li><strong>A pop-out window won't open.</strong> Your browser is likely blocking pop-ups for ShoutTide — allow pop-ups for the site, then click the button again.</li>
+                  <li><strong>A pop-out window won't open.</strong> The overlay works in Chrome or Edge — it uses the browser's floating-window feature. If a pop-out is refused inside an embedded preview frame, that is the browser's policy: it is not your pop-up blocker, and allowing pop-ups won't change it. Open ShoutTide in its own Chrome/Edge tab and try again.</li>
                   <li><strong>Something's stuck on screen.</strong> Every post in Host and the overlay has a Delete button, and Clear all posts at the top of the Host queue wipes the whole feed for a fresh start.</li>
                 </ul>
                 <a class="back-to-top" href="#instructions">↑ Back to top</a>
@@ -1616,23 +1632,6 @@
             pollToggle.setAttribute('aria-pressed', String(pollOn));
             pollToggle.textContent = pollOn ? 'Sample poll: On' : 'Sample poll: Off';
             updatePoll();
-          });
-        }
-        var testToggle = document.getElementById('testToggle');
-        var testOverlay = document.getElementById('testOverlay');
-        var testStatus = document.getElementById('testStatus');
-        var testOn = false;
-        if (testToggle && testOverlay) {
-          testToggle.addEventListener('click', function () {
-            testOn = !testOn;
-            testToggle.setAttribute('aria-pressed', String(testOn));
-            testToggle.textContent = testOn ? 'Test mode: On' : 'Test mode: Off';
-            testOverlay.classList.toggle('show', testOn);
-            if (testStatus) {
-              testStatus.textContent = testOn
-                ? 'Test mode is on — the giant TEST MODE lettering covers the whole Display, see-through, so everything behind it keeps working and stays visible. In Host, flipping LIVE on turns Test mode off.'
-                : '';
-            }
           });
         }
         document.querySelectorAll('[data-poll-target]').forEach(function (btn) {
