@@ -95,8 +95,23 @@
       .btn:hover { background: var(--pink-deep); }
       .btn.small { padding: 8px 16px; font-size: 0.92rem; min-height: 2.5rem; }
       nav.main .btn { color: #fff; }
+      .contact-link {
+        color: var(--pink-soft); text-decoration: none;
+        font-weight: 700; font-size: 0.95rem; white-space: nowrap;
+      }
+      .contact-link:hover { color: var(--ink); text-decoration: underline; }
+      .contact-link:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+      @media (max-width: 900px) {
+        nav.main { display: none; }
+        .contact-link { margin-left: auto; }
+      }
       @media (max-width: 640px) {
-        nav.main a:not(.btn) { display: none; }
+        .header-in { flex-wrap: wrap; row-gap: 2px; padding-bottom: 8px; }
+        .header-in .btn { order: 2; margin-left: auto; }
+        .contact-link {
+          order: 3; flex: 1 1 100%; margin-left: 0;
+          text-align: right; padding: 4px 0 2px; font-size: 0.92rem;
+        }
       }
 
       /* ---------- Hero ---------- */
@@ -644,6 +659,11 @@
       .footer-social a { color: var(--muted); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
       .footer-social a:hover { color: var(--ink); }
       .footer-social svg { width: 18px; height: 18px; display: block; }
+      @media (max-width: 640px) {
+        /* Taller two-row header on phones: keep anchored headings clear of it. */
+        .manual-part { scroll-margin-top: 130px; }
+        #instructions { scroll-margin-top: 134px; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .btn { transition: none; }
@@ -661,8 +681,9 @@
           <a href="#display">The display</a>
           <a href="#instructions">Instructions</a>
           <a href="#pricing">Pricing</a>
-          <a class="btn small" href="#waitlist">Join the waitlist</a>
         </nav>
+        <a class="contact-link" href="mailto:support@shouttide.com">support@shouttide.com</a>
+        <a class="btn small" href="#waitlist">Join the waitlist</a>
       </div>
     </header>
 
