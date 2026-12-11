@@ -496,10 +496,51 @@
       }
       .manual-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
       .manual-toc a {
-        display: block; color: var(--muted); text-decoration: none;
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+        color: var(--muted); text-decoration: none;
         font-size: 0.92rem; font-weight: 600; padding: 6px 8px; border-radius: 8px;
       }
       .manual-toc a:hover { color: var(--ink); background: var(--panel-2); }
+      .manual-toc a .manual-match-count {
+        display: inline-block; flex: 0 0 auto; margin: 0;
+        font-size: 0.75rem; font-weight: 800; white-space: nowrap;
+        color: #ffd166; background: rgba(255,209,102,0.14);
+        border: 1px solid rgba(255,209,102,0.35);
+        padding: 1px 7px; border-radius: 999px;
+      }
+      .manual-toc-empty { margin: 0; color: var(--muted); font-size: 0.92rem; }
+      .manual-toc-empty[hidden] { display: none; }
+
+      /* ---------- Manual search (matches the app's Instructions tab) ---------- */
+      .manual-search {
+        background: var(--panel-2); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; margin-bottom: 24px;
+      }
+      .manual-search label {
+        display: block; font-weight: 800; font-size: 0.95rem; margin-bottom: 10px;
+      }
+      .manual-search-row { display: flex; gap: 10px; }
+      .manual-search input {
+        flex: 1 1 auto; min-width: 0;
+        background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+        border-radius: 10px; padding: 12px 14px; font-size: 1rem;
+      }
+      .manual-search input::placeholder { color: var(--faint); font-size: 0.9rem; }
+      .manual-search input:focus { outline: 2px solid var(--pink); outline-offset: 1px; border-color: var(--pink); }
+      .manual-search-clear {
+        flex: 0 0 auto; background: var(--panel); border: 1px solid var(--line);
+        color: var(--ink); font-weight: 700; cursor: pointer;
+        padding: 12px 18px; border-radius: 10px;
+      }
+      .manual-search-clear:hover { color: var(--pink-soft); border-color: var(--pink-deep); }
+      .manual-search-clear:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+      .manual-search-clear[hidden] { display: none; }
+      .manual-search-status { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
+      .manual-search-status[hidden] { display: none; }
+      mark.manual-hit {
+        background: #ffd166; color: #241a00;
+        border-radius: 3px; padding: 0 1px; scroll-margin-top: 120px;
+      }
       .manual-body { min-width: 0; display: grid; gap: 18px; }
       .manual-part {
         background: var(--panel); border: 1px solid var(--line);
@@ -977,6 +1018,14 @@
             <summary>INSTRUCTIONS</summary>
             <div class="reveal-body">
           <p class="section-lede">New to ShoutTide? Start with the quick setup to get live in minutes — then dip into the full manual below for everything in depth: running the big screen, moderating the night, and more.</p>
+          <div class="manual-search" role="search">
+            <label for="manualSearch">🔍 Search the manual</label>
+            <div class="manual-search-row">
+              <input id="manualSearch" type="search" placeholder="Search the manual — try “NDI”" autocomplete="off" />
+              <button class="manual-search-clear" id="manualSearchClear" type="button" hidden>Clear</button>
+            </div>
+            <p class="manual-search-status" id="manualSearchStatus" aria-live="polite" hidden></p>
+          </div>
           <div class="manual">
             <nav class="manual-toc" aria-label="Manual contents">
               <span>Contents</span>
@@ -999,6 +1048,7 @@
                 <li><a href="#ins-checklist">Gig-night checklist</a></li>
                 <li><a href="#ins-trouble">Troubleshooting</a></li>
               </ol>
+              <p class="manual-toc-empty" id="manualTocEmpty" hidden>No chapters match your search.</p>
             </nav>
             <div class="manual-body">
 
@@ -1501,6 +1551,166 @@
         }
         window.addEventListener('hashchange', openForHash);
         openForHash();
+      })();
+
+      // ---- Manual search: filter the contents to matching chapters,
+      // highlight matches in the text, jump to a chapter's first match ----
+      (function () {
+        var input = document.getElementById('manualSearch');
+        var clearBtn = document.getElementById('manualSearchClear');
+        var status = document.getElementById('manualSearchStatus');
+        var emptyMsg = document.getElementById('manualTocEmpty');
+        var reveal = document.getElementById('instructionsReveal');
+        if (!input || !clearBtn || !status) return;
+
+        var entries = [];
+        document.querySelectorAll('.manual-toc ol li').forEach(function (li) {
+          var link = li.querySelector('a[href^="#ins-"]');
+          if (!link) return;
+          var chapter = document.getElementById(link.getAttribute('href').slice(1));
+          if (!chapter) return;
+          entries.push({ li: li, link: link, chapter: chapter, badge: null, firstMark: null });
+        });
+        if (!entries.length) return;
+
+        var searching = false;
+
+        function clearHighlights() {
+          document.querySelectorAll('.manual-body mark.manual-hit').forEach(function (mark) {
+            mark.replaceWith(document.createTextNode(mark.textContent));
+          });
+          entries.forEach(function (entry) {
+            entry.chapter.normalize();
+            entry.firstMark = null;
+          });
+        }
+
+        function showAllChapters() {
+          entries.forEach(function (entry) {
+            entry.li.hidden = false;
+            if (entry.badge) { entry.badge.remove(); entry.badge = null; }
+          });
+          if (emptyMsg) emptyMsg.hidden = true;
+        }
+
+        function setStatus(text) {
+          status.textContent = text;
+          status.hidden = !text;
+        }
+
+        // Wrap every match in the chapter in an amber <mark> and return the
+        // count. Chapter numbers and the "Back to top" links aren't manual
+        // text, so they never count or highlight.
+        function highlightChapter(chapter, query) {
+          var walker = document.createTreeWalker(chapter, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+              if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+              var parent = node.parentElement;
+              if (!parent || parent.closest('.back-to-top, .pnum, script, style')) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          var nodes = [];
+          var node;
+          while ((node = walker.nextNode())) nodes.push(node);
+
+          var count = 0;
+          nodes.forEach(function (textNode) {
+            var text = textNode.nodeValue;
+            var lower = text.toLowerCase();
+            var idx = lower.indexOf(query);
+            if (idx === -1) return;
+            var frag = document.createDocumentFragment();
+            var pos = 0;
+            while (idx !== -1) {
+              if (idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+              var mark = document.createElement('mark');
+              mark.className = 'manual-hit';
+              mark.textContent = text.slice(idx, idx + query.length);
+              frag.appendChild(mark);
+              count++;
+              pos = idx + query.length;
+              idx = lower.indexOf(query, pos);
+            }
+            if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+            textNode.parentNode.replaceChild(frag, textNode);
+          });
+          return count;
+        }
+
+        function runSearch() {
+          var query = input.value.trim().replace(/\s+/g, ' ');
+          clearBtn.hidden = input.value.length === 0;
+          clearHighlights();
+          if (query.length < 2) {
+            searching = false;
+            showAllChapters();
+            setStatus(query.length === 1 ? 'Type at least 2 characters to search.' : '');
+            return;
+          }
+          searching = true;
+          var lowerQuery = query.toLowerCase();
+          var totalMatches = 0;
+          var chaptersWithMatches = 0;
+          entries.forEach(function (entry) {
+            var count = highlightChapter(entry.chapter, lowerQuery);
+            entry.firstMark = entry.chapter.querySelector('mark.manual-hit');
+            entry.li.hidden = count === 0;
+            if (count > 0) {
+              totalMatches += count;
+              chaptersWithMatches++;
+              if (!entry.badge) {
+                entry.badge = document.createElement('span');
+                entry.badge.className = 'manual-match-count';
+                entry.link.appendChild(entry.badge);
+              }
+              entry.badge.textContent = count + (count === 1 ? ' match' : ' matches');
+            } else if (entry.badge) {
+              entry.badge.remove();
+              entry.badge = null;
+            }
+          });
+          if (emptyMsg) emptyMsg.hidden = chaptersWithMatches !== 0;
+          if (totalMatches === 0) {
+            setStatus('No matches for “' + query + '”.');
+          } else {
+            setStatus(
+              totalMatches + (totalMatches === 1 ? ' match' : ' matches') +
+              ' in ' + chaptersWithMatches + (chaptersWithMatches === 1 ? ' chapter' : ' chapters')
+            );
+          }
+        }
+
+        input.addEventListener('input', runSearch);
+        clearBtn.addEventListener('click', function () {
+          input.value = '';
+          runSearch();
+          input.focus();
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && input.value) {
+            input.value = '';
+            runSearch();
+          }
+        });
+
+        // While searching, a contents tap jumps to that chapter's first
+        // highlighted match instead of the chapter top, opening the manual
+        // first if it is collapsed.
+        entries.forEach(function (entry) {
+          entry.link.addEventListener('click', function (e) {
+            if (!searching || !entry.firstMark) return;
+            e.preventDefault();
+            if (reveal) reveal.open = true;
+            var offset = window.innerWidth <= 640 ? 140 : 116;
+            var top = entry.firstMark.getBoundingClientRect().top + window.pageYOffset - offset;
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? 'auto' : 'smooth' });
+            try { history.replaceState(null, '', '#' + entry.chapter.id); } catch (err) { /* keep the scroll */ }
+          });
+        });
       })();
 
       // ---- Hero background rotation ----
