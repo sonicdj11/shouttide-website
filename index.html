@@ -619,8 +619,8 @@
       }
       .live-clip { margin: 0; width: min(300px, 100%); }
       .live-clip video {
-        display: block; width: 100%; aspect-ratio: 3 / 2;
-        object-fit: cover; background: #000;
+        display: block; width: 100%; height: auto; aspect-ratio: 3 / 2;
+        object-fit: contain; background: #000;
         border: 1px solid var(--line); border-radius: var(--radius);
         box-shadow: 0 16px 40px rgba(0,0,0,0.45);
       }
@@ -2395,35 +2395,90 @@
       })();
     </script>
     <script>
-      // Live clips: play only while on screen, pause when scrolled away
-      // so they never drain a phone battery in the background.
+      // Live clips: simply autoplay muted on loop, no controls and no
+      // click handling. They pause while off screen and resume when
+      // visible again, invisible to the visitor, so they never drain a
+      // phone battery in the background.
       (function () {
         var clips = document.querySelectorAll('.live-clip video');
         if (!clips.length) return;
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // The single-file export inlines each MP4 as a data: URI typed
+        // application/octet-stream, and browsers refuse to play a <video>
+        // whose source is not a video/* type, which left these clips
+        // frozen on their poster frames on the live site while the draft
+        // preview (plain file paths) played. Re-wrap those exact bytes
+        // in a Blob typed video/mp4 and play from an object URL, the
+        // same fix the demo video above already had. When the src is a
+        // plain file path or already a video/* data URI, this does
+        // nothing.
+        function fixInlinedClip(clip) {
+          var src = clip.getAttribute('src') || '';
+          if (src.indexOf('data:') !== 0) return;
+          var comma = src.indexOf(',');
+          if (comma < 0) return;
+          var meta = src.slice(5, comma).toLowerCase();
+          if (meta.indexOf('video/') === 0) return;
+          var payload = src.slice(comma + 1);
+          try {
+            var bin;
+            if (meta.indexOf(';base64') !== -1) {
+              bin = atob(payload.replace(/\s+/g, ''));
+            } else {
+              bin = decodeURIComponent(payload);
+            }
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) & 0xff;
+            clip.src = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+          } catch (e) { /* keep the original src if decoding fails */ }
+        }
+
         clips.forEach(function (clip) {
+          fixInlinedClip(clip);
           // Mobile Safari counts a video as muted for autoplay only when
           // the property is set in script, same fix as the demo video.
           clip.muted = true;
           clip.defaultMuted = true;
-          if (reduceMotion) {
-            clip.removeAttribute('autoplay');
-            clip.pause();
-            clip.controls = true;
+          clip.playsInline = true;
+          var inView = !('IntersectionObserver' in window);
+
+          function tryPlay() {
+            if (!inView || document.hidden || !clip.paused) return;
+            clip.muted = true;
+            clip.defaultMuted = true;
+            var p = clip.play();
+            if (p && p.catch) p.catch(function () {});
           }
-        });
-        if (reduceMotion || !('IntersectionObserver' in window)) return;
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) {
-              var p = e.target.play();
-              if (p && p.catch) p.catch(function () {});
-            } else {
-              e.target.pause();
-            }
+          // A play() call made before enough of the file has arrived can
+          // be dropped and never retried, so retry from every event that
+          // can unblock it.
+          ['loadeddata', 'canplay', 'stalled'].forEach(function (ev) {
+            clip.addEventListener(ev, tryPlay);
           });
-        }, { threshold: 0.2 });
-        clips.forEach(function (clip) { io.observe(clip); });
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) tryPlay();
+          });
+          // Phones that block autoplay outright (Low Power Mode, data
+          // savers) still allow playback inside a user gesture, so the
+          // first tap or scroll anywhere on the page unlocks it.
+          document.addEventListener('touchstart', tryPlay, { passive: true });
+          document.addEventListener('scroll', tryPlay, { passive: true });
+
+          if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                inView = e.isIntersecting;
+                if (inView) {
+                  tryPlay();
+                } else if (!clip.paused) {
+                  clip.pause();
+                }
+              });
+            }, { threshold: 0.2 });
+            io.observe(clip);
+          }
+          tryPlay();
+        });
       })();
     </script>
   </body>
