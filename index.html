@@ -225,6 +225,13 @@
         letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 14px;
       }
       .section-lede { color: var(--muted); max-width: 62ch; margin: 0 0 40px; font-size: 1.05rem; }
+      /* This lede stays on one line: no width cap, and the type scales
+         down with the viewport so the line always fits its container.
+         On narrow phones it wraps at the normal size instead. */
+      .section-lede-oneline { max-width: none; }
+      @media (min-width: 641px) {
+        .section-lede-oneline { white-space: nowrap; font-size: min(1.05rem, 1.82vw); }
+      }
 
       /* ---------- Steps ---------- */
       .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -1024,7 +1031,7 @@
           <div class="designed-for">
             <h3>Designed for:</h3>
             <ul>
-              <li><strong>Arenas and big shows:</strong> pregame for concerts, comedy shows, monster truck and sporting events</li>
+              <li><strong>Arenas and big shows:</strong> pregame for concerts, comedy shows, monster truck and other sporting events</li>
               <li><strong>Brands and launches:</strong> product reveals, brand recognition events, new drink releases, and building a social following</li>
               <li><strong>DJs and hosts:</strong> weddings, Bar and Bat Mitzvahs, proms, game show hosts, karaoke hosts, nightclubs, and promoters</li>
               <li><strong>Venues:</strong> bars, lounges, bowling alleys, arcades, family entertainment centers, and senior centers</li>
@@ -1032,7 +1039,7 @@
               <li><strong>Production and charity:</strong> AV and staging companies, nonprofits, charity auctioneers, and high end board game events</li>
             </ul>
           </div>
-          <p class="section-lede">Everything a host needs to run the room's screen in a set it and forget it environment.</p>
+          <p class="section-lede section-lede-oneline">Everything a host needs to run the room's screen in a set it and forget it environment.</p>
           <div class="features">
             <div class="feature">
               <span class="tick">✓</span>
@@ -1273,7 +1280,7 @@
                 <ul>
                   <li><strong>Plain text</strong> goes straight to the wall, unless it trips the built-in profanity check. Flagged posts wait in your queue.</li>
                   <li><strong>Photos always wait</strong> for your approval before they appear.</li>
-                  <li>The wall cycles <strong>one shout-out at a time, every 12 seconds</strong>. New arrivals queue up without interrupting the one on screen. When Shout Outs takes the large window, the shout-out on screen starts a full 12 seconds there.</li>
+                  <li>The wall cycles <strong>one shout-out at a time, every 10 seconds</strong>, staggered 5 seconds from the slideshow picture changes, which also run every 10 seconds, so the two never change at the same moment. New arrivals queue up without interrupting the one on screen. When Shout Outs takes the large window, the shout-out on screen starts a full 10 seconds there.</li>
                 </ul>
                 <p>From the queue and the <strong>On the wall now</strong> list you can:</p>
                 <ul>
