@@ -1184,6 +1184,15 @@
         .hero .cta-row .btn { width: 100%; }
         .hero-points { flex-direction: column; gap: 12px; margin-top: 34px; }
 
+        /* Reserve a slot under the hero points for the rotating scene
+           caption. It is anchored to the hero's bottom edge, so on
+           phones the longest label wraps to two lines and grows upward
+           over the last hero point unless the hero leaves room for it.
+           The extra bottom padding holds that space for every label in
+           the rotation, one line or two. */
+        .hero { padding-bottom: 100px; }
+        .hero-caption { line-height: 1.5; text-align: center; }
+
         /* Follow buttons stack instead of squeezing three across. */
         .social-cta-btns { flex-direction: column; width: 100%; gap: 12px; }
         .social-btn { flex: none; width: 100%; justify-content: center; }
@@ -1572,6 +1581,13 @@
             <div class="feature">
               <span class="tick">✓</span>
               <div>
+                <h3>Hot Folder <span class="plan-pill">All Access</span></h3>
+                <p>Point ShoutTide at a folder on the show computer and pictures added to it join the slideshow automatically. Pictures removed from the folder leave the slideshow.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="tick">✓</span>
+              <div>
                 <h3>Link to anywhere button <span class="plan-pill">All Access</span></h3>
                 <p>Editable link to your Linktree, website, social page, or anywhere else on audience interaction page</p>
               </div>
@@ -1760,7 +1776,7 @@
                 </ol>
                 <p>Pictures download once when the Display opens and then rotate from the show laptop's cache, so the slideshow doesn't use venue bandwidth while it runs.</p>
                 <p>A saved venue can keep its own cloud copy of the slideshow pictures (All Access, see <a href="#ins-customize">Chapter 14</a>). Loading that venue restores the pictures automatically, with no file picking needed, and ShoutTide warns you when the current slideshow is different from the saved set. To clear the pictures out of a venue without deleting the venue itself, use <strong>Remove saved pictures</strong> on its venue card.</p>
-                <p><strong>Hot folder.</strong> In Host, click <strong>Watch folder</strong> beside the slideshow controls and pick a folder on the show laptop (Chrome or Edge). ShoutTide checks the folder every few seconds and adds new pictures to the slideshow automatically, once each file has finished copying, so a half copied picture never lands. The first batch joins in filename order, and pictures that arrive later join in arrival order. Host shows the folder name and how many pictures are synced while watching.</p>
+                <p><strong>Hot Folder (All Access).</strong> In Host, click <strong>Watch folder</strong> beside the slideshow controls and pick a folder on the show laptop (Chrome or Edge). ShoutTide checks the folder every few seconds and adds new pictures to the slideshow automatically, once each file has finished copying, so a half copied picture never lands. The first batch joins in filename order, and pictures that arrive later join in arrival order. Host shows the folder name and how many pictures are synced while watching.</p>
                 <p>The <strong>Remove from slideshow when removed from folder</strong> option is on by default, for a true hot folder: taking a file out of the folder takes its slide out too. It only ever removes slides the folder itself created. Pictures you uploaded by hand and pictures restored from a saved venue are never touched. If you delete a folder slide by hand in Host, it will not be added back while watching continues. Click <strong>Stop watching</strong> to end the sync. The slides already added stay in the slideshow.</p>
                 <p>Keep the Host tab open while watching, since the folder is checked from that tab. When you reopen Host, ShoutTide remembers the folder and offers to resume watching it, and the browser asks you to confirm folder permission with one click. Folder watching needs Chrome or Edge. In a browser without folder access, the Watch folder button is unavailable and Upload pictures works as usual.</p>
                 <p>Adding slideshow pictures can knock the projector out of full screen. The file-picker dialog does it. Click anywhere on the Display window to restore full screen.</p>
@@ -2023,6 +2039,7 @@
                 <li>Photo downloads</li>
                 <li>Event branded image exports</li>
                 <li>Saved venue presets</li>
+                <li>Hot Folder for the slideshow</li>
                 <li>AI-moderated posts, scans text and photos</li>
                 <li>Auto-approve all posts without filters</li>
               </ul>
