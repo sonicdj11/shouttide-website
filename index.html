@@ -115,20 +115,54 @@
       }
       .contact-link:hover { color: var(--ink); text-decoration: underline; }
       .contact-link:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+      /* Anchored sections land clear of the sticky header. */
+      section[id] { scroll-margin-top: 104px; }
       @media (max-width: 900px) {
-        /* The other nav links drop on smaller screens, but Instructions
-           stays as its own tab at the top. */
-        nav.main { margin-left: auto; gap: 0; }
-        nav.main a:not(.nav-instructions) { display: none; }
-        .contact-link { margin-left: 0; }
+        /* Phones and small tablets get the full nav, never hidden or
+           squeezed links: logo, contact, and waitlist on the first row,
+           then every nav link as a full size tap target in its own row.
+           The header scrolls away instead of staying pinned, so the
+           taller nav never eats the screen while reading. */
+        header.site { position: static; }
+        .header-in { flex-wrap: wrap; gap: 10px 14px; padding-top: 14px; padding-bottom: 14px; }
+        .brand-logo { order: 1; }
+        .contact-link {
+          order: 2; margin-left: auto;
+          display: inline-flex; align-items: center;
+          min-height: 48px; padding: 0 4px; font-size: 1rem;
+        }
+        .header-in .btn {
+          order: 3; display: inline-flex; align-items: center;
+          min-height: 48px; padding: 12px 20px; font-size: 1rem;
+        }
+        nav.main {
+          order: 4; flex: 1 1 100%; margin-left: 0;
+          display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+        }
+        nav.main a {
+          display: flex; align-items: center; justify-content: center;
+          text-align: center; min-height: 48px; padding: 10px 8px;
+          font-size: 1rem; color: var(--ink);
+          background: var(--panel-2); border: 1px solid var(--line);
+          border-radius: 10px;
+        }
+        nav.main a[aria-current="page"] {
+          color: var(--pink-soft); border-color: var(--pink);
+          background: rgba(255, 46, 136, 0.12);
+        }
+        nav.main a:focus-visible, .header-in .btn:focus-visible {
+          outline: 3px solid var(--cyan); outline-offset: 2px;
+        }
       }
       @media (max-width: 640px) {
-        .header-in { flex-wrap: wrap; row-gap: 2px; padding-bottom: 8px; }
-        .header-in .btn { order: 2; margin-left: auto; }
-        nav.main { order: 3; margin-left: 0; padding: 4px 0 2px; }
+        /* Two nav buttons per row on phones, contact on its own line. */
+        .header-in { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+        .brand-logo img { height: 52px; }
+        .header-in .btn { order: 2; margin-left: auto; padding: 12px 16px; }
+        nav.main { order: 3; grid-template-columns: 1fr 1fr; }
         .contact-link {
-          order: 3; flex: 1 1 auto; margin-left: 0;
-          text-align: right; padding: 4px 0 2px; font-size: 0.92rem;
+          order: 4; flex: 1 1 100%; margin-left: 0;
+          justify-content: center; min-height: 44px; text-align: center;
         }
       }
 
@@ -280,7 +314,7 @@
       }
       .step h3 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; }
       .step p { margin: 0; color: var(--muted); font-size: 0.97rem; }
-      @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+      @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
 
       /* ---------- Promo video ---------- */
       #video { scroll-margin-top: 96px; }
@@ -803,7 +837,7 @@
       .plan ul li:first-child { border-top: none; }
       .plan ul li::before { content: "✓"; position: absolute; left: 0; color: var(--pink-soft); font-weight: 700; }
       @media (max-width: 1020px) { .plans { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 560px) { .plans { grid-template-columns: 1fr; } }
+      @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
       .referral {
         margin-top: 26px; background: var(--panel); border: 1px dashed var(--pink-deep);
         border-radius: var(--radius); padding: 20px 24px; color: var(--muted);
@@ -1007,6 +1041,171 @@
         .manual-part { scroll-margin-top: 130px; }
         #instructions { scroll-margin-top: 134px; }
       }
+      /* ---------- Phones and small tablets: readable type, one column,
+         full size tap targets. Body copy never drops below 16px here,
+         secondary text stays at 13px or more, and buttons are at
+         least 48px tall. ---------- */
+      @media (max-width: 900px) {
+        html, body { overflow-x: hidden; }
+        body { line-height: 1.6; }
+        section { padding: 54px 0; }
+        section[id], #video, #instructions, .manual-part { scroll-margin-top: 18px; }
+        h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); line-height: 1.12; }
+        .section-lede { font-size: 1.06rem; line-height: 1.6; margin-bottom: 30px; }
+        /* The one line lede wraps at full size instead of shrinking. */
+        .section-lede-oneline { white-space: normal; font-size: 1.06rem; }
+
+        .btn {
+          display: inline-flex; align-items: center; justify-content: center;
+          min-height: 52px; padding: 14px 26px; font-size: 1.06rem;
+          text-align: center;
+        }
+        .btn-ghost { border-width: 2px; }
+
+        /* Hero */
+        .hero p.lede { font-size: 1.13rem; line-height: 1.6; }
+        .hero .note { font-size: 1rem; line-height: 1.55; }
+        .hero-points { font-size: 1rem; }
+        .hero-caption {
+          font-size: 0.82rem; padding: 7px 12px;
+          right: 12px; max-width: calc(100% - 24px);
+        }
+
+        /* Social follow buttons */
+        .social-cta-copy strong { font-size: 1.45rem; }
+        .social-cta-copy span { font-size: 1rem; line-height: 1.55; }
+        .social-btn { min-height: 56px; padding: 14px 22px; font-size: 1.06rem; }
+        .social-btn small { font-size: 0.85rem; margin-top: 4px; }
+
+        /* How it works */
+        .steps { gap: 16px; }
+        .step { padding: 24px 22px; }
+        .step .num { font-size: 0.85rem; margin-bottom: 10px; }
+        .step h3 { font-size: 1.28rem; margin-bottom: 8px; }
+        .step p { font-size: 1rem; line-height: 1.62; }
+
+        /* Promo video and live clips */
+        .video-caption { font-size: 1rem; line-height: 1.55; }
+        .live-clip figcaption { font-size: 1rem; line-height: 1.55; }
+
+        /* Display mock-up controls and note. The mock-up itself keeps
+           its projector proportions; its frame just gets more of the
+           screen width. */
+        .screen-frame { padding: 8px; border-radius: 14px; }
+        .ctl-panel { padding: 20px; }
+        .ctl-title { font-size: 1.12rem; margin-bottom: 14px; }
+        .ctl-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 9px; }
+        .chip {
+          min-height: 48px; padding: 11px 18px; font-size: 1rem;
+          display: inline-flex; align-items: center; justify-content: center;
+        }
+        .mock-note { font-size: 1rem; line-height: 1.62; color: var(--muted); margin-top: 16px; }
+
+        /* Designed for and features */
+        .designed-for { padding: 24px 22px; margin-bottom: 30px; }
+        .designed-for h3 { font-size: 1.15rem; margin-bottom: 14px; }
+        .designed-for ul { font-size: 1rem; line-height: 1.58; gap: 14px 28px; }
+        .designed-for li { padding-left: 20px; }
+        .features-note { font-size: 1rem; margin-bottom: 16px; }
+        .feature { padding: 20px 2px; gap: 14px; }
+        .feature .tick { width: 30px; height: 30px; font-size: 0.95rem; }
+        .feature h3 { font-size: 1.14rem; margin-bottom: 6px; }
+        .feature p { font-size: 1rem; line-height: 1.62; }
+        .feature .plan-pill { font-size: 0.82rem; padding: 3px 10px; }
+
+        /* Pricing */
+        .plans { gap: 22px; }
+        .plan { padding: 30px 26px; }
+        .plan .plan-name { font-size: 1.35rem; }
+        .plan .plan-tag { font-size: 0.82rem; margin-top: 6px; }
+        .plan .price { font-size: 2.7rem; margin: 16px 0 6px; }
+        .plan .price small { font-size: 1rem; }
+        .plan ul { font-size: 1rem; line-height: 1.55; margin-top: 16px; }
+        .plan ul li { padding: 11px 0 11px 28px; }
+        .referral { font-size: 1rem; line-height: 1.62; padding: 22px 24px; margin-top: 24px; }
+
+        /* Instructions */
+        .manual-back { font-size: 1.06rem; min-height: 48px; margin-bottom: 14px; }
+        .manual-search { padding: 20px; margin-bottom: 22px; }
+        .manual-search label { font-size: 1.06rem; margin-bottom: 12px; }
+        .manual-search input { min-height: 54px; padding: 14px 16px; font-size: 1rem; }
+        .manual-search input::placeholder { font-size: 0.98rem; }
+        .manual-search-clear { min-height: 54px; padding: 14px 20px; font-size: 1rem; }
+        .manual-search-status { font-size: 1rem; line-height: 1.55; margin-top: 12px; }
+        .manual { gap: 22px; }
+        .manual-toc { padding: 20px; }
+        .manual-toc span { font-size: 1.08rem; margin-bottom: 12px; }
+        .manual-toc ol { gap: 4px; }
+        .manual-toc a {
+          font-size: 1rem; min-height: 48px; padding: 12px 12px;
+          align-items: center; line-height: 1.4;
+        }
+        .manual-toc-empty { font-size: 1rem; line-height: 1.55; }
+        .manual-body { gap: 22px; }
+        .manual-part { padding: 28px 24px; }
+        .manual-part h3 { font-size: 1.42rem; line-height: 1.25; margin-bottom: 14px; }
+        .manual-part h3 .pnum { font-size: 0.85rem; display: block; margin: 0 0 6px; }
+        .manual-part p, .manual-part ol, .manual-part ul {
+          font-size: 1.06rem; line-height: 1.68; margin-bottom: 16px;
+        }
+        .manual-part ol, .manual-part ul { padding-left: 26px; }
+        .manual-part li { margin-bottom: 11px; }
+        .manual-part .tip { font-size: 1rem; line-height: 1.62; padding: 16px 18px; margin-top: 18px; }
+        .manual-part .back-to-top { font-size: 1rem; min-height: 44px; margin-top: 18px; }
+
+        /* FAQ */
+        .faq-list { gap: 14px; }
+        .faq-item summary {
+          font-size: 1.1rem; line-height: 1.4;
+          min-height: 58px; padding: 19px 20px;
+        }
+        .faq-item .faq-a { font-size: 1rem; line-height: 1.65; padding: 2px 20px 22px; }
+
+        /* Waitlist */
+        .waitlist-box { padding: 30px 24px; }
+        .wl-launch { font-size: 0.85rem; padding: 7px 14px; margin-bottom: 16px; }
+        .waitlist-box p.wl-offer { font-size: 1.14rem; line-height: 1.55; padding: 16px 18px; }
+        .waitlist-box p { font-size: 1rem; line-height: 1.62; }
+        .wl-form { gap: 18px; }
+        .wl-form label { font-size: 1rem; margin-bottom: 8px; }
+        .wl-form input { min-height: 54px; padding: 14px 16px; font-size: 1rem; }
+        .wl-form .btn { width: 100%; min-height: 56px; }
+        .wl-success, .wl-note { font-size: 1.02rem; line-height: 1.55; }
+
+        /* Footer */
+        footer.site { font-size: 1rem; line-height: 1.6; padding: 34px 0 42px; }
+        .footer-social { flex-wrap: wrap; gap: 4px 22px; }
+        .footer-social a { min-height: 44px; padding: 8px 2px; }
+      }
+
+      @media (max-width: 760px) {
+        /* Hero buttons stack full width, easy to identify and tap. */
+        .hero .cta-row { flex-direction: column; align-items: stretch; gap: 12px; }
+        .hero .cta-row .btn { width: 100%; }
+        .hero-points { flex-direction: column; gap: 12px; margin-top: 34px; }
+
+        /* Follow buttons stack instead of squeezing three across. */
+        .social-cta-btns { flex-direction: column; width: 100%; gap: 12px; }
+        .social-btn { flex: none; width: 100%; justify-content: center; }
+
+        /* Demo control chips wrap to full size rows instead of
+           shrinking their labels to fit three across. */
+        .chip-row { flex-wrap: wrap; gap: 10px; }
+        .chip-row .chip { flex: 1 1 auto; padding: 11px 16px; font-size: 1rem; }
+        .mock-controls { gap: 16px; }
+
+        .live-clip { width: min(340px, 100%); }
+        section.live-clips { padding-top: 44px; }
+
+        /* Manual search keeps the field and Clear on one row, both
+           full height; the field takes the leftover width. */
+        .manual-search-row { gap: 10px; }
+
+        /* Footer stacks in one readable column. */
+        .footer-in { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .footer-social { gap: 4px 24px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .btn, .play-disc { transition: none; }
