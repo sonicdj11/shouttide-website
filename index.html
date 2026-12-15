@@ -766,8 +766,22 @@
         background: rgba(255,46,136,0.14); color: var(--pink-soft);
         display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; margin-top: 2px;
       }
-      .feature h3 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; }
+      .feature h3 {
+        margin: 0 0 4px; font-size: 1.02rem; font-weight: 700;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+      }
       .feature p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+      .features-note {
+        color: var(--pink-soft); font-weight: 600; font-size: 0.95rem;
+        margin: -28px 0 28px;
+      }
+      .feature .plan-pill {
+        display: inline-block; flex: 0 0 auto; white-space: nowrap;
+        font-size: 0.72rem; font-weight: 700; line-height: 1.4;
+        color: var(--pink-soft); background: rgba(255,46,136,0.14);
+        border: 1px solid rgba(255,46,136,0.35);
+        padding: 1px 8px; border-radius: 999px;
+      }
       @media (max-width: 760px) { .features { grid-template-columns: 1fr; } }
 
       /* ---------- Pricing ---------- */
@@ -1305,6 +1319,7 @@
             </ul>
           </div>
           <p class="section-lede section-lede-oneline">Everything a host needs to run the room's screen in a set it and forget it environment.</p>
+          <p class="features-note">Included on Free unless marked.</p>
           <div class="features">
             <div class="feature">
               <span class="tick">✓</span>
@@ -1344,7 +1359,7 @@
             <div class="feature">
               <span class="tick">✓</span>
               <div>
-                <h3>Your logo, your colors</h3>
+                <h3>Your logo, your colors <span class="plan-pill">Pro and up</span></h3>
                 <p>Upload a logo per event and take full control of the display colors (full color control is on Pro and up, Free shows the built-in ShoutTide house palette), so every night looks like your brand, or your client's.</p>
               </div>
             </div>
@@ -1358,7 +1373,7 @@
             <div class="feature">
               <span class="tick">✓</span>
               <div>
-                <h3>Link to anywhere button</h3>
+                <h3>Link to anywhere button <span class="plan-pill">All Access</span></h3>
                 <p>Editable link to your Linktree, website, social page, or anywhere else on audience interaction page</p>
               </div>
             </div>
@@ -1366,20 +1381,20 @@
               <span class="tick">✓</span>
               <div>
                 <h3>Capture emails</h3>
-                <p>Option for audience to join mailing list</p>
+                <p>Option for audience to join mailing list (email export on All Access)</p>
               </div>
             </div>
             <div class="feature">
               <span class="tick">✓</span>
               <div>
-                <h3>Event branded image exports</h3>
+                <h3>Event branded image exports <span class="plan-pill">All Access</span></h3>
                 <p>Export branded user submitted photos</p>
               </div>
             </div>
             <div class="feature">
               <span class="tick">✓</span>
               <div>
-                <h3>Different venues need different looks</h3>
+                <h3>Different venues need different looks <span class="plan-pill">All Access</span></h3>
                 <p>Save the logo, tagline, color theme, slideshow pictures, and video playlist setup for each brand or venue, ready to load next time.</p>
               </div>
             </div>
@@ -1387,7 +1402,7 @@
               <span class="tick">✓</span>
               <div>
                 <h3>Naughty shout-out filter</h3>
-                <p>Auto screen incoming messages for content</p>
+                <p>Auto screen incoming messages for content (AI scan on All Access)</p>
               </div>
             </div>
           </div>
