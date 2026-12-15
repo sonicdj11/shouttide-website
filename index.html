@@ -381,6 +381,148 @@
         .video-frame { border-radius: 12px; }
       }
 
+      /* ---------- Why switch running slides ---------- */
+      .switch-head {
+        display: flex; flex-wrap: wrap; align-items: end;
+        gap: 16px 32px; margin-bottom: 28px;
+      }
+      .switch-head-copy { flex: 1 1 420px; min-width: 0; }
+      .switch-head .section-lede { margin-bottom: 0; }
+      .switch-controls {
+        display: none; align-items: center; gap: 10px; margin-left: auto;
+      }
+      html.js .switch-controls { display: flex; }
+      .switch-count {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.95rem;
+        color: var(--muted); margin-right: 6px; white-space: nowrap;
+      }
+      .switch-count b { color: var(--pink-soft); font-weight: 500; }
+      .switch-arrow, .switch-pause {
+        background: var(--panel); color: var(--ink);
+        border: 1px solid var(--line); cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      }
+      .switch-arrow { width: 48px; height: 48px; border-radius: 50%; padding: 0; }
+      .switch-arrow svg { width: 20px; height: 20px; display: block; }
+      .switch-pause {
+        min-height: 48px; border-radius: 999px; padding: 10px 18px;
+        font-weight: 700; font-size: 0.95rem; gap: 8px;
+      }
+      .switch-pause svg { width: 14px; height: 14px; display: block; }
+      .switch-arrow:hover, .switch-pause:hover {
+        border-color: var(--pink); color: var(--pink-soft);
+      }
+      .switch-arrow:focus-visible, .switch-pause:focus-visible,
+      .switch-dot:focus-visible {
+        outline: 3px solid var(--cyan); outline-offset: 2px;
+      }
+      .switch-viewport {
+        position: relative; overflow: hidden;
+        background: linear-gradient(135deg, var(--panel-2), var(--panel) 58%, #20102a);
+        border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      }
+      .switch-progress {
+        display: none; position: absolute; top: 0; left: 0; right: 0;
+        height: 4px; background: rgba(255, 255, 255, 0.08); z-index: 2;
+      }
+      html.js .switch-progress { display: block; }
+      .switch-progress span {
+        display: block; height: 100%; width: 100%;
+        background: linear-gradient(90deg, var(--pink), var(--cyan));
+        transform: scaleX(0); transform-origin: left center;
+      }
+      /* Without JavaScript every reason simply stacks as a readable list. */
+      .switch-track { display: grid; gap: 0; }
+      .switch-slide {
+        position: relative; min-width: 0; overflow: hidden;
+        padding: 44px 52px 48px;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      .switch-slide + .switch-slide { border-top: 1px solid var(--line); }
+      html.js .switch-track {
+        display: flex; transition: transform 0.55s cubic-bezier(0.3, 0.6, 0.2, 1);
+      }
+      html.js .switch-slide {
+        flex: 0 0 100%; min-height: 318px;
+      }
+      html.js .switch-slide + .switch-slide { border-top: none; }
+      .switch-ghost {
+        position: absolute; right: 18px; bottom: -34px;
+        font-size: 11rem; font-weight: 900; line-height: 1;
+        letter-spacing: -0.05em; color: rgba(255, 255, 255, 0.045);
+        pointer-events: none; user-select: none;
+      }
+      .switch-meta {
+        position: relative; z-index: 1;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+        margin-bottom: 18px;
+      }
+      .switch-num {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.85rem;
+        letter-spacing: 0.14em; color: var(--pink-soft); text-transform: uppercase;
+      }
+      .switch-slide:nth-child(even) .switch-num { color: var(--cyan); }
+      .switch-pill {
+        display: inline-block; white-space: nowrap;
+        font-size: 0.75rem; font-weight: 700; line-height: 1.4;
+        color: var(--pink-soft); background: rgba(255, 46, 136, 0.14);
+        border: 1px solid rgba(255, 46, 136, 0.35);
+        padding: 2px 10px; border-radius: 999px;
+      }
+      .switch-slide h3 {
+        position: relative; z-index: 1;
+        margin: 0 0 14px; max-width: 22ch;
+        font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800;
+        letter-spacing: -0.02em; line-height: 1.12;
+      }
+      .switch-slide p {
+        position: relative; z-index: 1;
+        margin: 0; max-width: 60ch;
+        color: #d9d2e8; font-size: clamp(1.05rem, 1.8vw, 1.22rem); line-height: 1.6;
+      }
+      .switch-dots {
+        display: none; flex-wrap: wrap; justify-content: center;
+        gap: 2px; margin-top: 10px;
+      }
+      html.js .switch-dots { display: flex; }
+      .switch-dot {
+        width: 34px; height: 44px; min-height: 44px; padding: 0;
+        background: transparent; border: none; cursor: pointer;
+        display: grid; place-items: center;
+      }
+      .switch-dot span {
+        display: block; width: 9px; height: 9px; border-radius: 999px;
+        background: var(--line);
+        transition: width 0.25s ease, background 0.25s ease;
+      }
+      .switch-dot:hover span { background: var(--muted); }
+      .switch-dot[aria-current="true"] span { width: 28px; background: var(--pink); }
+      .switch-hint {
+        display: none; margin: 2px 0 0; text-align: center;
+        color: var(--faint); font-size: 0.9rem; font-weight: 600;
+      }
+      html.js .switch-hint { display: block; }
+      @media (max-width: 900px) {
+        .switch-head { margin-bottom: 22px; }
+        .switch-controls { margin-left: 0; }
+        .switch-slide { padding: 34px 26px 40px; }
+        html.js .switch-slide { min-height: 356px; }
+        .switch-slide h3 { font-size: clamp(1.75rem, 7.5vw, 2.2rem); max-width: none; }
+        .switch-slide p { font-size: 1.06rem; line-height: 1.62; }
+        .switch-num { font-size: 0.85rem; }
+        .switch-pill { font-size: 0.82rem; padding: 3px 11px; }
+        .switch-ghost { font-size: 7.5rem; right: 6px; bottom: -22px; }
+        .switch-dot { width: 30px; }
+        .switch-hint { font-size: 0.95rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.js .switch-track { transition: none; }
+        .switch-progress { display: none !important; }
+        .switch-dot span, .switch-arrow, .switch-pause { transition: none; }
+      }
+
       /* ---------- Display mock-up ---------- */
       .screen-frame {
         background: #050408; border: 1px solid var(--line); border-radius: 18px;
@@ -1331,6 +1473,101 @@
             <noscript><a class="video-noscript" href="https://www.youtube.com/watch?v=nJVhN0Ay9SM" target="_blank" rel="noopener noreferrer">Watch the promo on YouTube</a></noscript>
           </div>
           <p class="video-caption">ShoutTide: Crowd Interaction Software for DJs and Events</p>
+        </div>
+      </section>
+
+      <!-- Why switch running slides -->
+      <section id="why-switch" aria-labelledby="whySwitchTitle">
+        <div class="wrap">
+          <div class="switch-head">
+            <div class="switch-head-copy">
+              <h2 id="whySwitchTitle">Why switch to ShoutTide?</h2>
+              <p class="section-lede">Ten reasons hosts make the move, from setup to the last song of the night.</p>
+            </div>
+            <div class="switch-controls">
+              <span class="switch-count" aria-hidden="true"><b id="switchCurrent">01</b> / 10</span>
+              <button class="switch-arrow" type="button" id="switchPrev" aria-label="Previous reason">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+              </button>
+              <button class="switch-arrow" type="button" id="switchNext" aria-label="Next reason">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+              </button>
+              <button class="switch-pause" type="button" id="switchPause" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <span>Pause</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="switch-carousel" id="switchCarousel" role="region" aria-roledescription="carousel" aria-label="Reasons to switch to ShoutTide">
+            <div class="switch-viewport" id="switchViewport">
+              <div class="switch-progress" aria-hidden="true"><span id="switchProgressFill"></span></div>
+              <div class="switch-track" id="switchTrack">
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="1 of 10: No SIM card. No guest app.">
+                  <span class="switch-ghost" aria-hidden="true">01</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 01</span></div>
+                  <h3>No SIM card. No guest app.</h3>
+                  <p>Guests join over the internet by QR code, link, or join code, right from the browser already on their phone. Nothing to install, and no phone line to rent or manage.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="2 of 10: Three windows, one big screen">
+                  <span class="switch-ghost" aria-hidden="true">02</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 02</span></div>
+                  <h3>Three windows, one big screen</h3>
+                  <p>The shout-out wall, slideshow, and live video share one clean 16:9 output. Your logo, event name, and join QR sit in the header and stay on screen all night.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="3 of 10: Video stays on the show computer">
+                  <span class="switch-ghost" aria-hidden="true">03</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 03</span></div>
+                  <h3>Video stays on the show computer</h3>
+                  <p>Camera, DJ software output, screen capture, or media files play locally on the machine driving the screen and are never uploaded, so the video uses no venue Wi-Fi bandwidth.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="4 of 10: Hot Folder feeds the slideshow">
+                  <span class="switch-ghost" aria-hidden="true">04</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 04</span><span class="switch-pill">All Access</span></div>
+                  <h3>Hot Folder feeds the slideshow</h3>
+                  <p>Drop pictures into a watched folder and they join the slideshow on their own. Take a picture out of the folder and it leaves the slideshow too. No uploading one file at a time.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="5 of 10: Polls join the show, they do not cover it">
+                  <span class="switch-ghost" aria-hidden="true">05</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 05</span></div>
+                  <h3>Polls join the show, they do not cover it</h3>
+                  <p>A live poll takes a window slot on the big screen, with percentages and vote counts updating as the crowd votes. When the poll closes, that window goes back to normal.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="6 of 10: Replies stay private">
+                  <span class="switch-ghost" aria-hidden="true">06</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 06</span></div>
+                  <h3>Replies stay private</h3>
+                  <p>Reply to a shout-out or a song request in Host and the answer lands only on that guest&rsquo;s phone. Song requests stay off the big screen, so the room never sees the queue.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="7 of 10: Saved venues load in one go">
+                  <span class="switch-ghost" aria-hidden="true">07</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 07</span><span class="switch-pill">All Access</span></div>
+                  <h3>Saved venues load in one go</h3>
+                  <p>Save a venue setup once, then bring back the logo, colors, slideshow pictures, and video playlist setup together in a single load when you return to that room.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="8 of 10: A flag where you already work">
+                  <span class="switch-ghost" aria-hidden="true">08</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 08</span></div>
+                  <h3>A flag where you already work</h3>
+                  <p>The DJ overlay strip floats over your DJ software and flags new posts and song requests waiting for you, so there is no switching screens in the middle of a set.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="9 of 10: Keep the audience after the night">
+                  <span class="switch-ghost" aria-hidden="true">09</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 09</span><span class="switch-pill">All Access</span></div>
+                  <h3>Keep the audience after the night</h3>
+                  <p>Guests can opt in with an email address when they join. On All Access, export that audience list and download branded photo shout-outs that are ready to post.</p>
+                </article>
+                <article class="switch-slide" role="group" aria-roledescription="slide" aria-label="10 of 10: Built for productions, with or without a DJ">
+                  <span class="switch-ghost" aria-hidden="true">10</span>
+                  <div class="switch-meta"><span class="switch-num">Reason 10</span></div>
+                  <h3>Built for productions, with or without a DJ</h3>
+                  <p>Weddings, trivia, karaoke, proms, clubs, arenas, corporate events, and campus nights all run from the same clean big screen, whoever is hosting the room.</p>
+                </article>
+              </div>
+            </div>
+            <div class="switch-dots" id="switchDots" role="group" aria-label="Choose a reason"></div>
+            <p class="switch-hint" id="switchHint">Tap the slide to pause it. Tap again to keep it running.</p>
+          </div>
         </div>
       </section>
 
@@ -3042,6 +3279,221 @@
           }
           tryPlay();
         });
+      })();
+    </script>
+    <script>
+      // Why switch running slides: one reason at a time, auto advancing
+      // while on screen. Hover, keyboard focus, a tap on the slide, or
+      // the Pause button all hold it still. Visitors who prefer reduced
+      // motion get no auto advance at all and step through by hand.
+      (function () {
+        var carousel = document.getElementById('switchCarousel');
+        var viewport = document.getElementById('switchViewport');
+        var track = document.getElementById('switchTrack');
+        var dotsBox = document.getElementById('switchDots');
+        var currentLabel = document.getElementById('switchCurrent');
+        var prevBtn = document.getElementById('switchPrev');
+        var nextBtn = document.getElementById('switchNext');
+        var pauseBtn = document.getElementById('switchPause');
+        var hint = document.getElementById('switchHint');
+        var progressFill = document.getElementById('switchProgressFill');
+        if (!carousel || !viewport || !track || !dotsBox) return;
+
+        var slides = Array.prototype.slice.call(track.querySelectorAll('.switch-slide'));
+        if (!slides.length) return;
+
+        var INTERVAL = 5500;
+        var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var reduceMotion = motionQuery.matches;
+        var index = 0;
+        var timer = null;
+        var startedAt = 0;
+        var remaining = INTERVAL;
+        var progressAnim = null;
+        var userPaused = false;
+        var hoverPaused = false;
+        var focusPaused = false;
+        var inView = !('IntersectionObserver' in window);
+        var dots = [];
+
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+        slides.forEach(function (slide, i) {
+          var title = slide.querySelector('h3');
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'switch-dot';
+          dot.setAttribute('aria-label', 'Reason ' + (i + 1) + ' of ' + slides.length + (title ? ': ' + title.textContent : ''));
+          dot.innerHTML = '<span aria-hidden="true"></span>';
+          dot.addEventListener('click', function () { goTo(i, true); });
+          dotsBox.appendChild(dot);
+          dots.push(dot);
+        });
+
+        function autoAllowed() {
+          return !reduceMotion && !userPaused && !hoverPaused && !focusPaused && inView && !document.hidden;
+        }
+
+        function clearTimer() {
+          if (timer !== null) { window.clearTimeout(timer); timer = null; }
+        }
+
+        function startProgress(duration) {
+          if (!progressFill || !progressFill.animate) return;
+          if (progressAnim) progressAnim.cancel();
+          progressAnim = progressFill.animate(
+            [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+            { duration: duration, easing: 'linear', fill: 'forwards' }
+          );
+        }
+
+        function schedule() {
+          clearTimer();
+          if (!autoAllowed()) {
+            if (progressAnim) progressAnim.pause();
+            return;
+          }
+          startedAt = Date.now();
+          timer = window.setTimeout(function () {
+            timer = null;
+            remaining = INTERVAL;
+            goTo(index + 1, false);
+          }, remaining);
+          if (progressAnim && progressAnim.playState === 'paused') {
+            progressAnim.play();
+          } else if (!progressAnim) {
+            startProgress(remaining);
+          }
+        }
+
+        function hold() {
+          if (timer !== null) {
+            remaining = Math.max(400, remaining - (Date.now() - startedAt));
+            clearTimer();
+          }
+          if (progressAnim) progressAnim.pause();
+        }
+
+        function refresh() {
+          if (autoAllowed()) { schedule(); } else { hold(); }
+        }
+
+        function render() {
+          track.style.transform = 'translateX(' + (-index * 100) + '%)';
+          slides.forEach(function (slide, i) {
+            slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+          });
+          dots.forEach(function (dot, i) {
+            if (i === index) { dot.setAttribute('aria-current', 'true'); }
+            else { dot.removeAttribute('aria-current'); }
+          });
+          if (currentLabel) currentLabel.textContent = pad(index + 1);
+        }
+
+        function goTo(next, manual) {
+          index = ((next % slides.length) + slides.length) % slides.length;
+          render();
+          remaining = INTERVAL;
+          if (progressAnim) { progressAnim.cancel(); progressAnim = null; }
+          if (autoAllowed()) startProgress(INTERVAL);
+          schedule();
+          if (manual && reduceMotion) return;
+        }
+
+        function setUserPaused(paused) {
+          userPaused = paused;
+          if (pauseBtn) {
+            pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+            pauseBtn.innerHTML = paused
+              ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span>'
+              : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause</span>';
+          }
+          if (hint) {
+            hint.textContent = reduceMotion
+              ? 'Use the arrows or dots to step through the reasons.'
+              : paused
+                ? 'Paused. Tap the slide or press Play to keep it running.'
+                : 'Tap the slide to pause it. Tap again to keep it running.';
+          }
+          refresh();
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { goTo(index - 1, true); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goTo(index + 1, true); });
+        if (pauseBtn) pauseBtn.addEventListener('click', function () { setUserPaused(!userPaused); });
+
+        carousel.addEventListener('mouseenter', function () { hoverPaused = true; refresh(); });
+        carousel.addEventListener('mouseleave', function () { hoverPaused = false; refresh(); });
+        carousel.addEventListener('focusin', function () { focusPaused = true; refresh(); });
+        carousel.addEventListener('focusout', function (e) {
+          if (!carousel.contains(e.relatedTarget)) { focusPaused = false; refresh(); }
+        });
+        carousel.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1, true); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1, true); }
+        });
+
+        // Tap or click on the slide itself toggles the pause. A swipe
+        // steps to the next or previous reason instead.
+        var touchX = null;
+        var touchY = null;
+        var swiped = false;
+        viewport.addEventListener('touchstart', function (e) {
+          if (e.touches.length !== 1) return;
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+          swiped = false;
+        }, { passive: true });
+        viewport.addEventListener('touchend', function (e) {
+          if (touchX === null || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          var dy = e.changedTouches[0].clientY - touchY;
+          touchX = null;
+          touchY = null;
+          if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            swiped = true;
+            goTo(index + (dx < 0 ? 1 : -1), true);
+          }
+        }, { passive: true });
+        viewport.addEventListener('click', function () {
+          if (swiped) { swiped = false; return; }
+          if (reduceMotion) return;
+          setUserPaused(!userPaused);
+        });
+
+        document.addEventListener('visibilitychange', refresh);
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              inView = e.isIntersecting;
+              refresh();
+            });
+          }, { threshold: 0.25 });
+          io.observe(carousel);
+        }
+
+        function onMotionChange() {
+          reduceMotion = motionQuery.matches;
+          if (reduceMotion) {
+            clearTimer();
+            if (progressAnim) { progressAnim.cancel(); progressAnim = null; }
+            if (hint) hint.textContent = 'Use the arrows or dots to step through the reasons.';
+          } else {
+            remaining = INTERVAL;
+            setUserPaused(userPaused);
+          }
+        }
+        if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+        else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+
+        render();
+        if (reduceMotion) {
+          if (hint) hint.textContent = 'Use the arrows or dots to step through the reasons.';
+        } else {
+          startProgress(INTERVAL);
+          schedule();
+        }
       })();
     </script>
   </body>
