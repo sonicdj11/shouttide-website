@@ -776,6 +776,38 @@
         background: linear-gradient(transparent, rgba(5, 4, 8, 0.86));
       }
       .post-photo .cap .msg { margin: 0 0 2px; }
+      /* Live demo shout-outs sent by visitors who scan the QR code.
+         Photo posts reuse the photo frame above. Text posts get a
+         house gradient and a large quote mark, so the corner window
+         still reads as a picture frame while the banner carries the
+         words, and the full message shows in the caption when Shout
+         Outs is the large or lone window. */
+      .post-live {
+        padding: 0;
+        background:
+          radial-gradient(120% 130% at 85% 0%, rgba(255, 46, 136, 0.5), transparent 55%),
+          linear-gradient(160deg, #3d0f27, #1c0a2e 75%);
+      }
+      .post-live::before {
+        content: "“"; position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-size: clamp(4rem, 9cqw, 9rem); font-weight: 900; line-height: 1;
+        color: rgba(255, 106, 169, 0.32);
+      }
+      .post-live .cap {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+        padding: 28px 14px 12px;
+        background: linear-gradient(transparent, rgba(5, 4, 8, 0.86));
+      }
+      .post-live .cap .msg { margin: 0 0 2px; }
+      .post .cap .msg { overflow-wrap: anywhere; }
+      .live-chip {
+        position: absolute; top: 10px; right: 10px; z-index: 3;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.62rem;
+        letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+        background: #ff3b5c; color: #fff;
+        padding: 4px 9px; border-radius: 999px;
+      }
       .win-slides { background: #0a0f16; border: 1px solid #17424d; padding: 0; }
       .slide-stack img {
         position: absolute; inset: 0; width: 100%; height: 100%;
@@ -866,7 +898,8 @@
       .screen.banner-on .win-wall { overflow: visible; z-index: 4; }
       .screen.banner-on .wall-stack .post { opacity: 0; }
       .screen.banner-on .wall-stack .post.on { opacity: 1; }
-      .screen.banner-on .post-photo .cap { display: none; }
+      .screen.banner-on .post-photo .cap,
+      .screen.banner-on .post-live .cap { display: none; }
       .ph-unit { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; }
       .post-photo img.ph-fill { display: none; }
       .screen.banner-on .post-photo img.ph-fill {
@@ -969,6 +1002,15 @@
       .chip.ghost[aria-pressed="true"] { background: var(--panel-2); color: var(--ink); border-color: var(--pink); }
       #pollToggle[aria-pressed="false"] { border-color: var(--pink); }
       .mock-note { color: var(--faint); font-size: 0.9rem; margin-top: 12px; }
+      .demo-try {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        margin-top: 16px; color: var(--ink); font-weight: 600; font-size: 1rem;
+      }
+      .demo-try .live-dot {
+        flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%;
+        background: #ff3b5c;
+      }
+      .demo-try strong { color: var(--pink-soft); }
       #pollStatus:empty { display: none; }
       #pollStatus { color: var(--pink-soft); font-weight: 600; }
 
@@ -1720,7 +1762,7 @@
                     <span class="scan-line">Scan to</span>
                     <span class="scan-line"><em>interact</em><span class="dh-arrow" aria-hidden="true">➜</span></span>
                   </span>
-                  <img class="dh-qr" src="data:image/png;base64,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" alt="QR code guests scan to join the event" />
+                  <img class="dh-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQAQAAAAAAznf9AAACb0lEQVR42u3dy2rkMBAFUJP//+cZAhOsKl13NoYB1TEkJHb7bAQXPUrq68/r14VEIpFIJBKJRCKRSCQSiUQika+SV7nuu+3j/579/E7vfF2vX0gkEvn/yZiM33/XXFw/cb/X35GXSCRySl7+3Ll/ep7emZnekZdIJHJiXuZReP+8vEQikfKyz0/WOctPGat5kEjk+XmZxt5rXq7v9H6ovEQikXPycu9N/v6TJM2DRCLPzstQanR9Wit/flPzIJHI0/NyHXffmbjPXOY35SUSiZw0Ht8rhp5q2WuiWu9BIpET+5d9jrLWDvXs7H1SeYlEIifkZe0p1jRcq4c+zW7KSyQSOWE8Xmcuc63Q2v+s1ZfyEolEzsnLNf9SdqbnabVc8yCRyPP7l6kOPe0V3+c01RMhkchZ/cs+T1nnKNN+n1SLqXmQSOTZefk8Kk8r46k+U14ikcgpeVlH27W3+XlXufUeJBI5Ly+fz8GsWZoq1uUlEomckZd9rP20+tN3QO5PNQ8SiTw9L3sNUV/nSadf9v6mvEQikTP6lz0f09nBaU+PvEQikZPystZY7pVFOTv7OF5eIpHICXm5f9PZ/m09aRd5n+PUPEgk8vTxeNrFk571asxes655kEjk+ePxpxXwNSXTU+vjSCRyVv+y3+1P85p4P81NXiKRyBnj8X3dp47A+2pP+nYKzYNEIs/PyzUdn8boSaiS5kEikbPyMv2fTsHsK+byEolEzsvLOhrfT9rIu8flJRKJnJCXaW/kfnZROgPT/h4kEjkpL/e7eTy+17TrXyKRyEl5+d6FRCKRSCQSiUQikUgkEolEIpGvXH8BAioXYPqjDXkAAAAASUVORK5CYII=" alt="QR code to open the live ShoutTide demo guest page" />
                 </div>
               </div>
               <div class="screen-grid" id="mockGrid">
@@ -1795,6 +1837,7 @@
               </div>
             </div>
           </div>
+          <p class="demo-try"><span class="live-dot" aria-hidden="true"></span><span><strong>Try it live.</strong> Scan the QR code in the demo header, send a shout-out or photo, and watch it land on this screen.</span></p>
 
           <div class="mock-controls">
             <div class="ctl-panel">
@@ -1835,7 +1878,7 @@
             </div>
           </div>
           <p class="mock-note" id="pollStatus" role="status"></p>
-          <p class="mock-note">Live mock-up running example content, the header with an example event logo, an overhead DJ feed, rotating venue slides, and shout-outs cycling on the wall. The real Display is a clean projector output with no controls on it, and the video runs locally on the machine driving the screen.</p>
+          <p class="mock-note">Live demo running example content plus shout-outs visitors send by scanning the QR code, with an example event logo in the header, an overhead DJ feed, rotating venue slides, and shout-outs cycling on the wall. The real Display is a clean projector output with no controls on it, and the video runs locally on the machine driving the screen.</p>
         </div>
       </section>
 
@@ -3301,6 +3344,225 @@
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden && demoInView) presentShout(true);
         });
+
+        // ---- Live demo relay ----
+        // The QR code in the demo header opens the isolated demo
+        // guest page. Visitors send a shout-out or photo there, the
+        // relay screens it, and this page polls for new demo posts
+        // and drops them into the shout-out rotation above, so the
+        // message lands on this screen within a few seconds. It is
+        // a separate demo room, never the beta event, and nothing
+        // here touches beta data. Polling runs only while the demo
+        // is near the viewport and the page is visible. If the
+        // relay is unreachable, for example before it is deployed,
+        // the fetch fails quietly, the delay backs off, and the
+        // example rotation carries on exactly as before.
+        (function liveDemo() {
+          var wallStack = screen.querySelector('.wall-stack');
+          if (!wallStack || !window.fetch) return;
+          var POSTS_URL = 'https://modern-textlive.onrender.com/demo/posts';
+          var MAX_LIVE = 8;
+          var since = 0;
+          var seen = {};
+          var liveEls = [];
+          var near = !('IntersectionObserver' in window);
+          var timer = null;
+          var delay = 3000;
+          var fetching = false;
+
+          function field(post, names) {
+            for (var i = 0; i < names.length; i++) {
+              var v = post[names[i]];
+              if (v !== undefined && v !== null && v !== '') return v;
+            }
+            return null;
+          }
+          function text(value, max) {
+            if (typeof value !== 'string') return '';
+            return value.replace(/\s+/g, ' ').trim().slice(0, max);
+          }
+          function photoUrl(value) {
+            if (typeof value !== 'string' || !value) return null;
+            if (value.indexOf('data:image/') === 0) return value;
+            try {
+              var u = new URL(value, 'https://modern-textlive.onrender.com/');
+              if (u.protocol === 'https:') return u.href;
+              if (u.protocol === 'http:' && u.hostname === 'modern-textlive.onrender.com') {
+                u.protocol = 'https:';
+                return u.href;
+              }
+            } catch (e) { /* not a usable photo address */ }
+            return null;
+          }
+          function timeLabel(value) {
+            var t = null;
+            if (typeof value === 'number') t = value < 1e12 ? value * 1000 : value;
+            else if (typeof value === 'string') t = Date.parse(value);
+            if (!t || isNaN(t)) return 'just now';
+            var mins = Math.floor((Date.now() - t) / 60000);
+            if (mins < 1) return 'just now';
+            if (mins === 1) return '1 min ago';
+            if (mins < 60) return mins + ' min ago';
+            var hrs = Math.floor(mins / 60);
+            return hrs === 1 ? '1 hr ago' : hrs + ' hrs ago';
+          }
+          function buildPost(post) {
+            var name = text(field(post, ['name', 'from', 'author', 'guestName', 'guest_name', 'displayName', 'display_name']), 40) || 'Guest';
+            var msg = text(field(post, ['message', 'text', 'msg', 'body', 'caption']), 280);
+            var photo = photoUrl(field(post, ['photoUrl', 'photo_url', 'imageUrl', 'image_url', 'mediaUrl', 'media_url', 'photo', 'image']));
+            if (!msg && !photo) return null;
+            if (!msg) msg = 'Photo shout-out';
+            var el = document.createElement('div');
+            el.className = 'post ' + (photo ? 'post-photo' : 'post-live');
+            el.dataset.time = timeLabel(field(post, ['createdAt', 'created_at', 'timestamp', 'time', 'ts']));
+            if (photo) {
+              var unit = document.createElement('div');
+              unit.className = 'ph-unit';
+              var fill = document.createElement('img');
+              fill.className = 'ph-fill';
+              fill.alt = '';
+              fill.setAttribute('aria-hidden', 'true');
+              fill.src = photo;
+              var img = document.createElement('img');
+              img.className = 'ph';
+              img.alt = 'Photo shout-out from ' + name;
+              img.decoding = 'async';
+              img.referrerPolicy = 'no-referrer';
+              // A photo that fails to load still leaves a clean text
+              // shout-out on the wall instead of a broken frame.
+              img.addEventListener('error', function () {
+                el.classList.remove('post-photo');
+                el.classList.add('post-live');
+                if (unit.parentNode) unit.parentNode.removeChild(unit);
+              });
+              img.src = photo;
+              unit.appendChild(fill);
+              unit.appendChild(img);
+              el.appendChild(unit);
+            }
+            var chip = document.createElement('span');
+            chip.className = 'live-chip';
+            chip.textContent = 'Live demo';
+            el.appendChild(chip);
+            var cap = document.createElement('div');
+            cap.className = 'cap';
+            var msgEl = document.createElement('p');
+            msgEl.className = 'msg';
+            msgEl.textContent = '"' + msg + '"';
+            var fromEl = document.createElement('span');
+            fromEl.className = 'from';
+            fromEl.textContent = name;
+            cap.appendChild(msgEl);
+            cap.appendChild(fromEl);
+            el.appendChild(cap);
+            return el;
+          }
+          function trimLive() {
+            while (liveEls.length > MAX_LIVE) {
+              var victim = null;
+              for (var i = 0; i < liveEls.length; i++) {
+                if (liveEls[i] !== posts[shoutIdx]) { victim = liveEls[i]; break; }
+              }
+              if (!victim) return;
+              liveEls.splice(liveEls.indexOf(victim), 1);
+              var at = posts.indexOf(victim);
+              if (at !== -1) {
+                posts.splice(at, 1);
+                if (at < shoutIdx) shoutIdx--;
+              }
+              if (victim.parentNode) victim.parentNode.removeChild(victim);
+            }
+          }
+          function addPosts(list) {
+            if (!list || !list.length) return;
+            // Chronological order when ids are numeric, so the
+            // newest post is the one presented.
+            var numeric = list.every(function (p) {
+              var pid = p && field(p, ['id', 'post_id', '_id']);
+              return pid !== null && pid !== undefined && isFinite(Number(pid));
+            });
+            if (numeric) {
+              list = list.slice().sort(function (a, b) {
+                return Number(field(a, ['id', 'post_id', '_id'])) - Number(field(b, ['id', 'post_id', '_id']));
+              });
+            }
+            var fresh = [];
+            list.forEach(function (post) {
+              if (!post || typeof post !== 'object') return;
+              var id = field(post, ['id', 'post_id', '_id']);
+              var key = id !== null ? 'id:' + id
+                : 'c:' + [post.name, post.message, post.text, post.photoUrl, post.photo_url, post.createdAt, post.created_at].join('|');
+              if (seen[key]) return;
+              seen[key] = true;
+              if (id !== null) since = id;
+              var el = buildPost(post);
+              if (!el) return;
+              wallStack.appendChild(el);
+              posts.push(el);
+              liveEls.push(el);
+              fresh.push(el);
+            });
+            if (!fresh.length) return;
+            trimLive();
+            // Land the newest shout-out on screen right away, with
+            // the usual slide and banner, then rotation continues
+            // through the wall from there.
+            var newest = fresh[fresh.length - 1];
+            if (posts.indexOf(newest) === -1) newest = posts[posts.length - 1];
+            shoutIdx = posts.indexOf(newest);
+            pendingSlide = true;
+            presentShout(true);
+          }
+          function schedule(ms) {
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(poll, ms);
+          }
+          function poll() {
+            if (!near || document.hidden || fetching) { schedule(3000); return; }
+            fetching = true;
+            var ctrl = ('AbortController' in window) ? new AbortController() : null;
+            var abortTimer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+            fetch(POSTS_URL + '?since=' + encodeURIComponent(since), {
+              credentials: 'omit',
+              cache: 'no-store',
+              signal: ctrl ? ctrl.signal : undefined
+            }).then(function (res) {
+              if (!res.ok) throw new Error('demo relay ' + res.status);
+              return res.json();
+            }).then(function (data) {
+              delay = 3000;
+              var list = Array.isArray(data) ? data
+                : (data && (data.posts || data.items || data.data || data.results)) || [];
+              addPosts(list);
+              var cursor = data && field(data, ['nextSince', 'next_since', 'lastId', 'last_id']);
+              if (cursor !== null && cursor !== undefined) since = cursor;
+            }).catch(function () {
+              // Relay offline or not deployed yet. Stay quiet, back
+              // off, and let the example rotation carry the demo.
+              delay = Math.min(delay * 2, 30000);
+            }).then(function () {
+              fetching = false;
+              if (abortTimer) clearTimeout(abortTimer);
+              schedule(delay);
+            });
+          }
+          if ('IntersectionObserver' in window) {
+            var nearIo = new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                var was = near;
+                near = e.isIntersecting;
+                if (near && !was) { delay = 3000; poll(); }
+              });
+            }, { rootMargin: '600px 0px', threshold: 0 });
+            nearIo.observe(screen);
+          } else {
+            poll();
+          }
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && near) { delay = 3000; poll(); }
+          });
+        })();
+
         layout();
         syncVideo();
       })();
